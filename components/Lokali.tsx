@@ -66,7 +66,7 @@ export default function Lokali() {
                   <p className="text-[0.95rem] font-bold uppercase text-accent">
                     {l.broj} · {l.sprat} · {l.pozicija}
                   </p>
-                  <h3 className="text-tex mt-1 font-extrabold uppercase leading-[1.02] tracking-tight" style={{ fontSize: "clamp(1.45rem, 2.2vw, 2rem)" }}>
+                  <h3 className="text-tex mt-1 font-extrabold uppercase leading-[1.02] tracking-tight" style={{ fontSize: "clamp(1.2rem, 2.2vw, 2rem)" }}>
                     {l.naziv}
                   </h3>
                   <p className="mt-4 font-bold uppercase">{l.kratko}</p>

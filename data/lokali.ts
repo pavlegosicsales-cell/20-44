@@ -75,14 +75,15 @@ export const lokali: Lokal[] = [
   },
   {
     broj: "05",
-    slug: "galerija-20-44",
-    naziv: "Galerija 20/44",
+    // Ranije "Galerija 20/44" (radno ime); pravo ime i tekst od klijenta 01.12.2026.
+    slug: "opservatorijum",
+    naziv: "Institut Opservatorijum",
     sprat: "1. sprat",
     pozicija: "Centar",
-    kratko: "Izložbeni prostor",
-    opis:
-      "Prostor za ono što nije samo zvuk. Izložbe, vizuelni radovi i program koji klub drži povezanim sa scenom oko sebe.",
-    slika: "/images/lokal-galerija.jpg",
+    kratko: "Izložbe, sesije, radionice",
+    opis: "Mesto susreta. Između nauke i mašte stvorio se Opservatorijum.",
+    slika: "/images/opservatorijum/ops-sala-sirina.jpg",
+    strana: "/opservatorijum",
     hotspot: { points: "468,138 1212,138 1212,590 468,590" },
   },
   {
@@ -91,10 +92,11 @@ export const lokali: Lokal[] = [
     naziv: "Studio Štajga",
     sprat: "2. sprat",
     pozicija: "Levo",
-    kratko: "Studio & priprema",
+    kratko: "Kreativni prostor",
     opis:
-      "Radni prostor pod krovom. Mesto gde se snima, priprema i gde ideje dobiju oblik pre nego što dođu do publike.",
+      "Autorski kreativni prostor koji povezuje muziku, film, dizajn i različite umetničke prakse kroz saradnju, razmenu ideja i znanja.",
     slika: "/images/lokal-studio-stajga.jpg",
+    strana: "/stajga",
     hotspot: { points: "44,18 628,18 628,150 44,150" },
   },
   {
@@ -111,3 +113,8 @@ export const lokali: Lokal[] = [
     hotspot: { points: "628,18 1212,18 1212,150 628,150" },
   },
 ];
+
+// Lokali sa sopstvenom stranom — za meni i footer (kraći naziv da ne prelama red).
+export const stranaLinkovi = lokali
+  .filter((l) => l.strana)
+  .map((l) => ({ naziv: l.naziv.replace(/^Institut /, ""), href: l.strana! }));

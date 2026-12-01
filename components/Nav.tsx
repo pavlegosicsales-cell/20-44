@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
+import { stranaLinkovi } from "@/data/lokali";
 import { ArrowUpRight, InstagramIcon, FacebookIcon } from "@/components/icons";
 
 /*
@@ -51,7 +52,7 @@ function MenuDots({ open }: { open: boolean }) {
   );
 }
 
-const menuStavke = [...site.nav, { naziv: "GORE Lounge", href: "/gore" }];
+const menuStavke = [...site.nav, ...stranaLinkovi];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);

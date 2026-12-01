@@ -90,7 +90,7 @@ export default function About() {
         <h3 className="text-tex font-black uppercase leading-[0.95] tracking-tight" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.4rem)" }}>
           Pravila kuće
         </h3>
-        <ol className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <ol className="mt-6 grid gap-x-8 gap-y-5 lg:grid-cols-2">
           {principi.map((p, i) => (
             <li key={p} className="flex items-start gap-3 border-t border-bone/15 pt-3">
               <span className="text-3xl font-black leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>

@@ -25,8 +25,13 @@ Next.js 16 (App Router, TS) + Tailwind v4 + React 19; gsap, framer-motion, ogl.
 - `brand assets/` originali; `brand assets/inspo/` Warehouse/ronin screenshotovi (referenca)
 - `CONTEXT/` brand profil + `Design-System.md`; `workflows/build_frontend_page.md`
 
-**7 lokala:** Main klub, Bar 44, Pizzeria (prizemlje); Vukosava bar, Galerija 20/44 (1. sprat);
+**7 lokala:** Main klub, Bar 44, Pizzeria (prizemlje); Vukosava bar, Institut Opservatorijum (1. sprat);
 Studio Štajga, GORE Lounge (2. sprat). Bašta i Potpalublje su izbačeni.
+Institut Opservatorijum je pravo ime prostora koji je na sajtu ranije bio „Galerija 20/44" (ista bela sala,
+potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, sve preko šablona
+`components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`).
+Štajga tekst je stigao na ćirilici i preslovljen je na latinicu (sajt je na latinici). Štajga ima samo jednu
+fotku, pa strana nema karusel dok ne stignu nove. Meni i footer sami dodaju sve lokale sa poljem `strana`.
 
 **GORE Lounge** (lokal 07, slug `lounge-bar`) ima zasebnu stranu `/gore` (`app/gore/page.tsx`,
 podaci `data/gore.ts`). Tekst je klijentov (stigao 22.11.2026, postoji i engleska verzija), ne

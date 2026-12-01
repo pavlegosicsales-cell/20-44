@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { stranaLinkovi } from "@/data/lokali";
 import FooterEmblem from "@/components/FooterEmblem";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
@@ -8,7 +9,7 @@ import { InstagramIcon, FacebookIcon } from "@/components/icons";
   Iza svega bleda velika slova kao WHP bg-flood. Na telefonu linkovi idu iznad znaka.
 */
 
-const linkovi = [...site.nav, { naziv: "GORE Lounge", href: "/gore" }];
+const linkovi = [...site.nav, ...stranaLinkovi];
 
 export default function Footer() {
   return (
