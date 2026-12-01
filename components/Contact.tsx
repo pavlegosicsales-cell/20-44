@@ -33,6 +33,12 @@ export default function Contact() {
               {site.adresa.koordinate}
             </p>
             <a
+              href={site.telefon.href}
+              className="mt-4 block text-lg font-bold tracking-tight transition-colors hover:text-accent"
+            >
+              {site.telefon.prikaz}
+            </a>
+            <a
               href={site.mapaUrl}
               target="_blank"
               rel="noopener noreferrer"

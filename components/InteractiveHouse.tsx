@@ -24,6 +24,10 @@ function bounds(points: string) {
 
 type Line = { slug: string; x1: number; y1: number; x2: number; y2: number };
 
+// Na fasadi su samo lokali sa hotspotom; ostali (Potpalublje, Bašta) idu u red ispod liste.
+const fasada = lokali.filter((l) => l.hotspot);
+const vanFasade = lokali.filter((l) => !l.hotspot);
+
 export default function InteractiveHouse() {
   const [active, setActive] = useState<string | null>(null);
   // Na touch uređajima (bez hovera) fasada radi u dva tapa: prvi tap oboji deo
@@ -47,10 +51,10 @@ export default function InteractiveHouse() {
       return;
     }
     const next: Line[] = [];
-    lokali.forEach((l, i) => {
+    fasada.forEach((l, i) => {
       const item = itemRefs.current[i];
       if (!item) return;
-      const bd = bounds(l.hotspot.points);
+      const bd = bounds(l.hotspot!.points);
       const ib = item.getBoundingClientRect();
       next.push({
         slug: l.slug,
@@ -101,7 +105,7 @@ export default function InteractiveHouse() {
     goto(slug);
   };
 
-  const activeLokal = active ? lokali.find((l) => l.slug === active) : null;
+  const activeLokal = active ? fasada.find((l) => l.slug === active) ?? null : null;
 
   return (
     <section
@@ -121,12 +125,13 @@ export default function InteractiveHouse() {
               className="text-tex max-w-2xl font-black uppercase leading-[0.92] tracking-tighter"
               style={{ fontSize: "clamp(1.8rem, 4vw, 3.2rem)" }}
             >
-              <DecryptedText text="Jedna kuća, sedam lokala." animateOn="view" sequential speed={34} />
+              <DecryptedText text="Jedna zgrada, više scena." animateOn="view" sequential speed={34} />
             </h2>
           </div>
-          <p className="max-w-xs font-mono text-xs uppercase leading-relaxed tracking-widest text-ash">
-            Pređi kursorom preko fasade ili izaberi iz liste. Svaki deo kuće
-            ima svoju priču.
+          {/* Klijentov tekst (01.12.2026, preveden) + uputstvo */}
+          <p className="max-w-sm font-mono text-xs uppercase leading-relaxed tracking-widest text-ash">
+            Sobe, barovi i podijumi pod jednim krovom. Svaki prostor ima svoj identitet,
+            muzičku politiku i publiku. Pređi kursorom preko fasade ili izaberi iz liste.
           </p>
         </div>
 
@@ -172,12 +177,12 @@ export default function InteractiveHouse() {
               role="group"
               aria-label="Interaktivna fasada — lokali"
             >
-              {lokali.map((l) => {
+              {fasada.map((l) => {
                 const on = active === l.slug;
                 return (
                   <polygon
                     key={l.slug}
-                    points={l.hotspot.points}
+                    points={l.hotspot!.points}
                     className="cursor-pointer transition-all duration-200"
                     fill="var(--color-accent)"
                     fillOpacity={on ? 0.4 : 0}
@@ -195,7 +200,7 @@ export default function InteractiveHouse() {
             {/* Oznaka na zgradi (Ronin tag) */}
             {activeLokal &&
               (() => {
-                const bd = bounds(activeLokal.hotspot.points);
+                const bd = bounds(activeLokal.hotspot!.points);
                 return (
                   <span
                     className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-accent px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-widest text-ink"
@@ -212,7 +217,7 @@ export default function InteractiveHouse() {
 
           {/* Lista (Ronin stil): sprat · naziv · kratko */}
           <ul className="relative z-10 flex flex-col">
-            {lokali.map((l, i) => {
+            {fasada.map((l, i) => {
               const on = active === l.slug;
               return (
                 <li
@@ -249,6 +254,23 @@ export default function InteractiveHouse() {
                 </li>
               );
             })}
+            {vanFasade.length > 0 && (
+              <li className="mt-3 border-t border-line pt-3 font-mono text-[10px] uppercase tracking-widest text-smoke">
+                Van fasade:{" "}
+                {vanFasade.map((l, i) => (
+                  <span key={l.slug}>
+                    {i > 0 && " · "}
+                    <button
+                      type="button"
+                      onClick={() => goto(l.slug)}
+                      className="cursor-target text-bone transition-colors hover:text-accent focus-visible:text-accent"
+                    >
+                      {l.naziv}
+                    </button>
+                  </span>
+                ))}
+              </li>
+            )}
           </ul>
         </div>
       </div>

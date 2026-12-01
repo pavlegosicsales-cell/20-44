@@ -20,18 +20,22 @@ Next.js 16 (App Router, TS) + Tailwind v4 + React 19; gsap, framer-motion, ogl.
   hover žuti tint, klik skrol na `#lokal-<slug>`, na telefonu two-tap: prvi tap oboji, drugi skroluje,
   + pristupačna lista), About, Lokali (naizmenične sekcije), Gallery (monohromno → boja na hover),
   Contact, Footer
-- `data/site.ts`, `data/lokali.ts` (7 lokala, hotspot poligoni u viewBox 1000x667)
+- `data/site.ts`, `data/lokali.ts` (9 lokala, hotspot poligoni u viewBox 1255x960)
 - `public/images/` hero.jpg, house.png, club-1..7.jpg
 - `brand assets/` originali; `brand assets/inspo/` Warehouse/ronin screenshotovi (referenca)
 - `CONTEXT/` brand profil + `Design-System.md`; `workflows/build_frontend_page.md`
 
-**7 lokala:** Main klub, Bar 44, Pizzeria (prizemlje); Vukosava bar, Institut Opservatorijum (1. sprat);
-Studio Štajga, GORE Lounge (2. sprat). Bašta i Potpalublje su izbačeni.
+**9 lokala:** Main klub, Bar 44, Pizzeria (prizemlje); Vukosava bar, Institut Opservatorijum (1. sprat);
+Studio Štajga, GORE Lounge (2. sprat) su na fasadi kuće (hotspot). Potpalublje (08, engl. „Subdeck") i
+Bašta (09, „Garden") se ne vide na fasadi: nemaju `hotspot`, kuća ih prikazuje u redu „Van fasade" ispod liste.
+Vraćeni su 01.12.2026 iz klijentovog engleskog teksta (preveden); još nemaju fotke (`slika` je opciona,
+bez nje lista i kartice crtaju veliki bledi broj). Isti tekst: istorija u Filozofiji (2009, 15 godina na splavu,
+2024. Karađorđeva 44), naslov kuće „Jedna zgrada, više scena.", opis Main kluba. Telefon: +381 60 078 0700.
 Institut Opservatorijum je pravo ime prostora koji je na sajtu ranije bio „Galerija 20/44" (ista bela sala,
 potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, sve preko šablona
 `components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`).
-Štajga tekst je stigao na ćirilici i preslovljen je na latinicu (sajt je na latinici). Štajga ima samo jednu
-fotku, pa strana nema karusel dok ne stignu nove. Meni i footer sami dodaju sve lokale sa poljem `strana`.
+Štajga tekst je stigao na ćirilici i preslovljen je na latinicu (sajt je na latinici). Štajga fotke (9) stigle 01.12.2026:
+originali u `brand assets/stajga/`, web u `public/images/stajga/`. Meni i footer sami dodaju sve lokale sa poljem `strana`.
 
 **GORE Lounge** (lokal 07, slug `lounge-bar`) ima zasebnu stranu `/gore` (`app/gore/page.tsx`,
 podaci `data/gore.ts`). Tekst je klijentov (stigao 22.11.2026, postoji i engleska verzija), ne

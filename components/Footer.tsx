@@ -79,6 +79,9 @@ export default function Footer() {
             <p className="pt-1 text-[0.68rem] font-bold">
               {site.adresa.ulica} /// {site.adresa.deo}, {site.adresa.grad}
             </p>
+            <a href={site.telefon.href} className="block text-[0.68rem] font-bold transition-colors hover:text-accent">
+              {site.telefon.prikaz}
+            </a>
             <a href="#top" className="mt-3 inline-block text-[0.68rem] font-bold uppercase text-ash transition-colors hover:text-accent">
               ↑ Na vrh
             </a>

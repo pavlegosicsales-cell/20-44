@@ -19,9 +19,9 @@ export type Lokal = {
   pozicija: string;
   kratko: string;
   opis: string;
-  slika: string;
+  slika?: string; // bez fotke: tipografski blok umesto slike
   strana?: string; // zasebna strana lokala, ako postoji
-  hotspot: { points: string };
+  hotspot?: { points: string }; // bez hotspota: lokal se ne vidi na fasadi (Potpalublje, Bašta)
 };
 
 export const lokali: Lokal[] = [
@@ -32,8 +32,9 @@ export const lokali: Lokal[] = [
     sprat: "Prizemlje",
     pozicija: "Centar",
     kratko: "Glavni podijum",
+    // Klijentov tekst (01.12.2026, engleski, preveden)
     opis:
-      "Srce prostora. Mračno, glasno, bez separea. Sound sistem, DJ i publika na dohvat ruke — sve što je potrebno da noć ode u pravom smeru.",
+      "Glavni podijum ostaje srce kluba. Lokalni rezidenti i strani gosti, program koji ide kroz house, disco, techno, electro, breaks i mnogo toga između.",
     slika: "/images/club-1.jpg",
     hotspot: { points: "492,598 745,598 745,946 492,946" },
   },
@@ -95,7 +96,7 @@ export const lokali: Lokal[] = [
     kratko: "Kreativni prostor",
     opis:
       "Autorski kreativni prostor koji povezuje muziku, film, dizajn i različite umetničke prakse kroz saradnju, razmenu ideja i znanja.",
-    slika: "/images/lokal-studio-stajga.jpg",
+    slika: "/images/stajga/stj-sintisajzeri.jpg",
     strana: "/stajga",
     hotspot: { points: "44,18 628,18 628,150 44,150" },
   },
@@ -111,6 +112,28 @@ export const lokali: Lokal[] = [
     slika: "/images/gore/gore-lounge.jpg",
     strana: "/gore",
     hotspot: { points: "628,18 1212,18 1212,150 628,150" },
+  },
+  // 08 i 09 su ranije bili izbačeni jer se ne vide na fasadi; klijent ih vratio 01.12.2026
+  // (engleski tekst „Subdeck" / „Garden", preveden). Nemaju hotspot ni fotku dok fotke ne stignu.
+  {
+    broj: "08",
+    slug: "potpalublje",
+    naziv: "Potpalublje",
+    sprat: "Zaseban podijum",
+    pozicija: "Crvena svetla",
+    kratko: "Klub u klubu",
+    opis:
+      "Zaseban podijum sa sopstvenim karakterom. Omaž originalnom splavu: vraća deo one podrumske intimnosti, sa mračnijom atmosferom, crvenim svetlima i manjim podijumom.",
+  },
+  {
+    broj: "09",
+    slug: "basta",
+    naziv: "Bašta",
+    sprat: "Napolju",
+    pozicija: "Leto",
+    kratko: "Letnja bašta",
+    opis:
+      "Betonska oaza skrivena od gradske vreve, prostor 20/44 na otvorenom tokom leta. Zelenilo, loza preko betona i crvene LED linije. Opušteniji ambijent za piće ranije uveče, zagrevanje i duga letnja popodneva, pre nego što se žurka preseli unutra.",
   },
 ];
 

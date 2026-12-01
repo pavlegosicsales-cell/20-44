@@ -39,6 +39,8 @@ export default function StajgaPage() {
         pasusi: s.pasusi,
         oznake: s.formati,
         poster: s.poster,
+        slike: s.slike,
+        galerija: { eyebrow: "Pogled na Geozavod", jak: "Ljubičasti", slab: "sprat" },
         ritam: s.ritam,
       }}
     />

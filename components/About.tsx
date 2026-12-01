@@ -71,13 +71,15 @@ export default function About() {
         <h2 className="font-black uppercase leading-[0.95] tracking-tight" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.4rem)" }}>
           Nije klasičan klub.
         </h2>
+        {/* Klijentov tekst (01.12.2026, engleski, preveden) */}
         <p className="mt-4 text-[0.95rem] font-bold leading-snug">
-          Kulturni prostor elektronske muzike i okupljalište ljudi koji dele isti pogled na muziku i noć.
+          Osnovan 2009, 20/44 je 15 godina proveo na splavu na Savi i postao jedna od najprepoznatljivijih
+          klupskih institucija Beograda.
         </p>
         <p className="mt-3 text-[0.95rem] font-medium leading-snug">
-          20/44 je godinama gradio identitet kao kultni splav na Savi. Nakon preseljenja u zatvoreni prostor u
-          Savamali, zadržao je istu filozofiju, publiku i muzički pravac. Ovde su muzika, atmosfera i zajednica
-          uvek ispred komercijalnog noćnog provoda.
+          2024. seli se u novi dom u Karađorđevoj 44 i donosi isti duh, poznata lica i muzički identitet. Danas je
+          20/44 više od kluba u klasičnom smislu: prostor na više nivoa, izgrađen oko muzike, noćnog života i
+          slobode da se kreće između različitih atmosfera.
         </p>
         <a href="#lokali" className={darkBtn}>
           Pogledaj prostor

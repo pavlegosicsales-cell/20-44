@@ -30,7 +30,8 @@ export default function Lokali() {
           <span aria-hidden="true" className="dash-v absolute -left-px top-0 h-full w-px" />
 
           {lokali.map((l, i) => {
-            const side = i % 2 === 0;
+            // Bez fotke (Potpalublje, Bašta dok fotke ne stignu): samo tekst + bledi broj
+            const side = i % 2 === 0 && !!l.slika;
             return (
               <article
                 key={l.slug}
@@ -40,7 +41,15 @@ export default function Lokali() {
               >
                 <Crosshair className="absolute -left-2.5 -top-2.5 z-10" />
 
-                {side ? (
+                {!l.slika ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-5 top-1/2 -z-10 -translate-y-1/2 select-none font-black leading-none tracking-tighter text-bone/[0.06] md:right-[30px]"
+                    style={{ fontSize: "clamp(6rem, 14vw, 12rem)" }}
+                  >
+                    {l.broj}
+                  </span>
+                ) : side ? (
                   <div
                     className="absolute left-0 top-0 -z-10 aspect-square w-[36.36%] overflow-hidden max-lg:w-[35.71%] max-sm:w-[42.85%]"
                     style={{ maskImage: "linear-gradient(to left, transparent 0%, #000c 50%)", WebkitMaskImage: "linear-gradient(to left, transparent 0%, #000c 50%)" }}
@@ -60,7 +69,9 @@ export default function Lokali() {
                   className={
                     side
                       ? "max-w-[900px] pb-6 pl-[27.27%] pr-5 pt-[30px] max-lg:pl-[28.57%] max-sm:pl-[34%] max-sm:pt-4 md:pr-[30px]"
-                      : "max-w-[900px] px-5 py-[10%] md:px-[30px]"
+                      : l.slika
+                        ? "max-w-[900px] px-5 py-[10%] md:px-[30px]"
+                        : "max-w-[900px] px-5 py-[6%] md:px-[30px]"
                   }
                 >
                   <p className="text-[0.95rem] font-bold uppercase text-accent">

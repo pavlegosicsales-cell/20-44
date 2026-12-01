@@ -20,6 +20,7 @@ export const site = {
     { dan: "Subota", vreme: "23:00 — 08:00" },
     { dan: "Ned — Čet", vreme: "Po programu" },
   ],
+  telefon: { prikaz: "+381 60 078 0700", href: "tel:+381600780700" },
   mapaUrl: "https://maps.google.com/?q=Karađorđeva+44+Beograd",
   socials: [
     { naziv: "Instagram", href: "https://www.instagram.com/20_44.nightclub/" },

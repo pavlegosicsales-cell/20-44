@@ -207,13 +207,20 @@ export default function LokalStrana({ s }: { s: StranaLokala }) {
                   className="group tex-noise flex h-full flex-col overflow-hidden bg-[#dededa] text-ink"
                 >
                   <div className="relative aspect-square overflow-hidden bg-ink">
-                    <Image
-                      src={l.slika}
-                      alt={`${l.naziv} — 20/44`}
-                      fill
-                      sizes="(max-width: 640px) 78vw, 340px"
-                      className="object-cover transition-[scale] duration-700 group-hover:scale-[1.03]"
-                    />
+                    {l.slika ? (
+                      <Image
+                        src={l.slika}
+                        alt={`${l.naziv} — 20/44`}
+                        fill
+                        sizes="(max-width: 640px) 78vw, 340px"
+                        className="object-cover transition-[scale] duration-700 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      /* lokal još bez fotke: veliki bledi broj */
+                      <span aria-hidden="true" className="absolute bottom-3 left-5 text-[9rem] font-black leading-none tracking-tighter text-bone/10">
+                        {l.broj}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col items-start pb-7 pr-5">
                     <p className="flex items-center gap-2 pt-4 font-mono text-[11px] uppercase tracking-widest text-ink/70">
