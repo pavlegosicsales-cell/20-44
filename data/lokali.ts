@@ -114,7 +114,7 @@ export const lokali: Lokal[] = [
     hotspot: { points: "628,18 1212,18 1212,150 628,150" },
   },
   // 08 i 09 su ranije bili izbačeni jer se ne vide na fasadi; klijent ih vratio 01.12.2026
-  // (engleski tekst „Subdeck" / „Garden", preveden). Nemaju hotspot ni fotku dok fotke ne stignu.
+  // (engleski tekst „Subdeck" / „Garden", preveden). Nemaju hotspot; Bašta ima fotke od 02.12.2026, Potpalublje još nema.
   {
     broj: "08",
     slug: "potpalublje",
@@ -132,6 +132,7 @@ export const lokali: Lokal[] = [
     sprat: "Napolju",
     pozicija: "Leto",
     kratko: "Letnja bašta",
+    slika: "/images/galerija/basta-koncert-3.jpg",
     opis:
       "Betonska oaza skrivena od gradske vreve, prostor 20/44 na otvorenom tokom leta. Zelenilo, loza preko betona i crvene LED linije. Opušteniji ambijent za piće ranije uveče, zagrevanje i duga letnja popodneva, pre nego što se žurka preseli unutra.",
   },

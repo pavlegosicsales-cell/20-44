@@ -52,6 +52,20 @@ Uz to: ogromna bleda slova u pozadini sa parallaxom (`components/BgLetters.tsx`,
 WHP kartice (svetle, `.tex-noise`, oznaka od ivice kartice), cross-line ispod naslova sekcija,
 „view-all" link sa linijom do ivice ekrana.
 
+**Podstrane (02.12.2026):** `/galerija`, `/kontakt`, `/o-nama`, sve sa `components/PageHero.tsx`
+(WHP editorijal naslov: nadnaslov, teksturisan naslov, title-detail linija, bledi dekor).
+- `/galerija`: `components/GalerijaMreza.tsx`, podaci `data/galerija.ts` (sve fotke sajta sa oznakom lokala;
+  strane lokala daju svoje iz data/gore|opservatorijum|stajga.ts). Filteri po lokalima, pamte se u `?lokal=<slug>`
+  (strane lokala linkuju „Sve fotografije u galeriji"), masonry kolone, pregled preko celog ekrana kroz portal u body
+  (z-200, iznad nava). Nove fotke sa Drive-a: originali van repoa u `../slike/` (TIFF do 37 MB), web u
+  `public/images/galerija/` (basta-*, klub-*, kuca-*).
+- `/kontakt`: `components/KontaktForma.tsx`, čarobnjak u 5 koraka (povod kao WHP žute info kartice → detalji po
+  povodu → poruka → kontakt → pregled sa „Izmeni"). Šalje na `site.formaUrl` (Google Apps Script, još prazno);
+  dok je prazno, poslednje dugme otvara SMS ka klubu. Mejl kluba još nemamo.
+- `/o-nama`: klijentov tekst (`data/onama.ts`, preveden), hronologija pored table „ПОНТОН" sa splava, filozofija +
+  pravila (`principi` iz About.tsx), karusel, kartice svih lokala (`components/LokalKartica.tsx`, deli se sa stranama lokala).
+Nav: Prostor, O nama, Lokali, Galerija, Kontakt (+ strane lokala).
+
 **Nav i footer su po WHP-u na celom sajtu** (23.11.2026): ikonica od tačkica koja se pretvara u X,
 žuti panel zdesna sa stavkama koje ulaze redom; footer uvučen 12,5 % sa belom hatch trakom koja raste,
 znak levo (`components/FooterEmblem.tsx`, SVG sa `textLength` da svi redovi budu iste širine, kao WHP footer-emblems.svg) i linkovi u bold sans fontu sa uglovima desno. `.tex-noise` = fino zrno (alfa 0.22/-0.05, izmereno ~6 % tamnjenja);

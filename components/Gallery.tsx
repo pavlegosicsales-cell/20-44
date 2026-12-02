@@ -2,7 +2,6 @@ import ImgReveal from "@/components/ImgReveal";
 import Carousel from "@/components/Carousel";
 import TextType from "@/components/ui/text-type";
 import { SectionalTitle, ViewAll } from "@/components/whp";
-import { site } from "@/data/site";
 
 /*
   Galerija po WHP .image-carousel: fotke u boji, sledeća viri desno, bočne okrugle strelice,
@@ -10,15 +9,15 @@ import { site } from "@/data/site";
 */
 
 const slike = [
+  { src: "/images/galerija/klub-kugla-laseri.jpg", alt: "Disko kugla i crveni laseri iznad podijuma", w: 1336, h: 2000 },
+  { src: "/images/galerija/basta-koncert-1.jpg", alt: "Koncert u bašti, publika pod plavim i žutim svetlom", w: 2000, h: 1500 },
+  { src: "/images/galerija/klub-prvi-red.jpg", alt: "Prvi red ispred DJ pulta u crvenom svetlu", w: 2000, h: 1336 },
+  { src: "/images/galerija/kuca-harmony.jpg", alt: "Neon „harmony of chaos\" iznad ulaza", w: 1500, h: 2000 },
+  { src: "/images/galerija/klub-ruka-plavo.jpg", alt: "Ruka u vazduhu pod plavim reflektorima", w: 2000, h: 1336 },
   { src: "/images/club-1.jpg", alt: "Podijum pod plavim laserima i crvenim zavesama", w: 1836, h: 1072 },
-  { src: "/images/club-6.jpg", alt: "DJ-evi i publika ispred zida sa plakatima", w: 1170, h: 780 },
-  { src: "/images/club-2.jpg", alt: "Pogled odozgo na DJ pult i publiku", w: 1170, h: 1560 },
-  { src: "/images/club-7.jpg", alt: "DJ za pultom u pokretu, topla svetla", w: 1170, h: 782 },
-  { src: "/images/club-5.jpg", alt: "Portret DJ-a ispred betonskog zida", w: 1170, h: 1560 },
-  { src: "/images/club-4.jpg", alt: "DJ sa kačketom za pultom, tragovi svetla", w: 1170, h: 1560 },
+  { src: "/images/galerija/basta-koncert-4.jpg", alt: "Gitaristi na bini u bašti, publika u ljubičastom svetlu", w: 2000, h: 1500 },
+  { src: "/images/galerija/klub-ruke-kugla.jpg", alt: "Publika ispod disko kugle i crvenih neonskih linija", w: 1336, h: 2000 },
 ];
-
-const instagram = site.socials.find((s) => s.naziv === "Instagram")!.href;
 
 export default function Gallery() {
   return (
@@ -41,9 +40,7 @@ export default function Gallery() {
             </figure>
           ))}
         </Carousel>
-        <ViewAll href={instagram} external>
-          Još sa podijuma na Instagramu
-        </ViewAll>
+        <ViewAll href="/galerija">Sve fotografije, po lokalima</ViewAll>
       </div>
     </section>
   );

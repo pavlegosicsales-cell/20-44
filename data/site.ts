@@ -21,6 +21,8 @@ export const site = {
     { dan: "Ned — Čet", vreme: "Po programu" },
   ],
   telefon: { prikaz: "+381 60 078 0700", href: "tel:+381600780700" },
+  // Google Apps Script web app za /kontakt formu (form-backend-setup). Prazno = forma nudi SMS ka klubu.
+  formaUrl: "" as string,
   mapaUrl: "https://maps.google.com/?q=Karađorđeva+44+Beograd",
   socials: [
     { naziv: "Instagram", href: "https://www.instagram.com/20_44.nightclub/" },
@@ -29,10 +31,10 @@ export const site = {
   ],
   nav: [
     { naziv: "Prostor", href: "/#kuca" },
-    { naziv: "Filozofija", href: "/#o-nama" },
+    { naziv: "O nama", href: "/o-nama" },
     { naziv: "Lokali", href: "/#lokali" },
-    { naziv: "Galerija", href: "/#galerija" },
-    { naziv: "Kontakt", href: "/#kontakt" },
+    { naziv: "Galerija", href: "/galerija" },
+    { naziv: "Kontakt", href: "/kontakt" },
   ],
   // Za marquee traku — muzički pravci kluba.
   zanrovi: [

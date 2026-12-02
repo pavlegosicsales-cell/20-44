@@ -10,7 +10,7 @@ import { ArrowUpRight } from "@/components/icons";
   Sekcija ostaje deo reveal-stack-a: neprozirna, iscepan vrh, klizi preko Prostora.
 */
 
-const principi = [
+export const principi = [
   "DJ je važniji od gosta.",
   "Ples je važniji od fotografije.",
   "Atmosfera je važnija od luksuza.",

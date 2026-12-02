@@ -17,6 +17,13 @@ export default function Contact() {
         >
           <DecryptedText text="Vidimo se u Savamali." animateOn="view" sequential speed={34} />
         </h2>
+        <a
+          href="/kontakt"
+          className="mt-8 inline-flex items-center gap-2 border-2 border-accent bg-accent px-5 py-[14px] text-base font-bold uppercase leading-none text-ink transition-colors duration-300 hover:bg-ink hover:text-accent"
+        >
+          Pošalji upit
+          <ArrowUpRight className="h-4 w-4" />
+        </a>
 
         <div data-reveal-group className="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {/* Adresa */}
