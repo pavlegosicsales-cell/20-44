@@ -52,7 +52,10 @@ function MenuDots({ open }: { open: boolean }) {
   );
 }
 
-const menuStavke = [...site.nav, ...stranaLinkovi];
+// Strane lokala su podstavke ispod „Lokali" (Pavle 02.12.: ravna lista od 8 stavki je delovala nabudženo)
+const menuStavke = site.nav.map((n) => ({ ...n, pod: n.naziv === "Lokali" ? stranaLinkovi : [] }));
+// redni broj za kašnjenje animacije: glavne stavke i podstavke jedna za drugom
+const redosled = menuStavke.flatMap((n) => [n.href, ...n.pod.map((p) => p.href)]);
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -147,16 +150,31 @@ export default function Nav() {
         <nav aria-label="Glavni meni" className="relative">
           <ul className="space-y-2.5">
             {menuStavke.map((item, i) => (
-              <li key={item.href} className="menu-item" style={{ animationDelay: `${375 + i * 50}ms` }}>
+              <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="group inline-flex items-baseline gap-3 font-black uppercase leading-[1.05] tracking-tighter decoration-ink decoration-dotted decoration-1 underline-offset-4 transition-transform duration-300 hover:translate-x-[5px] hover:underline"
-                  style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.5rem)" }}
+                  className="menu-item group inline-flex items-baseline gap-3 font-black uppercase leading-[1.05] tracking-tighter decoration-ink decoration-dotted decoration-1 underline-offset-4 transition-transform duration-300 hover:translate-x-[5px] hover:underline"
+                  style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.5rem)", animationDelay: `${375 + redosled.indexOf(item.href) * 50}ms` }}
                 >
                   <span className="font-mono text-xs font-normal tracking-widest opacity-50">0{i + 1}</span>
                   {item.naziv}
                 </a>
+                {item.pod.length > 0 && (
+                  <ul className="ml-[1.85rem] mt-1.5 space-y-1 border-l-2 border-ink/25 pl-4">
+                    {item.pod.map((p) => (
+                      <li key={p.href} className="menu-item" style={{ animationDelay: `${375 + redosled.indexOf(p.href) * 50}ms` }}>
+                        <a
+                          href={p.href}
+                          onClick={() => setOpen(false)}
+                          className="inline-block text-[1.05rem] font-bold uppercase leading-tight tracking-tight decoration-ink decoration-dotted decoration-1 underline-offset-4 transition-transform duration-300 hover:translate-x-[5px] hover:underline md:text-[1.2rem]"
+                        >
+                          {p.naziv}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

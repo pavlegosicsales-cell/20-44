@@ -8,7 +8,7 @@ import { ArrowUpRight } from "@/components/icons";
 /*
   Kontakt čarobnjak u 5 koraka: povod → detalji → poruka → kontakt → pregled.
   - Povod su WHP .info-link kartice (žute, zrno, 2:1, naslov dole desno); klik bira i odmah ide dalje.
-  - Polja po WHP .info-search inputu: 50px, tamna podloga, tačkasti obris na fokusu.
+  - Polja: 50px, stalan obrub 2px (bez njega se na crnoj ne vide dok se ne klikne, Pavle 02.12.), beli na fokusu, žuti na grešci.
   - Detalji zavise od povoda (rezervacija/proslava: lokal, datum, broj ljudi; booking: izvođač, link; press: medij).
   - Slanje: POST na site.formaUrl (Google Apps Script, text/plain da ne ide preflight).
     Dok adresa nije podešena, poslednje dugme otvara SMS ka klubu sa sastavljenom porukom.
@@ -61,7 +61,7 @@ const sviLokali = [SVEJEDNO, ...lokali.map((l) => l.naziv)];
 const danas = () => new Date().toISOString().slice(0, 10);
 
 const polje =
-  "h-[50px] w-full bg-black/25 px-5 text-base text-bone outline outline-1 outline-dotted outline-transparent transition-[outline-color,background-color] duration-300 placeholder:text-bone/50 focus:bg-black/50 focus:outline-bone/40 aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-solid aria-[invalid=true]:outline-accent [color-scheme:dark]";
+  "h-[50px] w-full border-2 border-bone/40 bg-panel px-5 text-base text-bone outline-none transition-[border-color,background-color] duration-300 placeholder:text-bone/45 hover:border-bone/60 focus:border-bone focus:bg-[#1c1f1f] aria-[invalid=true]:border-accent [color-scheme:dark]";
 const oznaka = "mb-2 block font-mono text-xs uppercase tracking-widest text-smoke";
 const btn = "inline-flex items-center justify-center gap-2 border-2 px-5 py-[14px] text-base font-bold uppercase leading-none transition-colors duration-300";
 
@@ -77,7 +77,7 @@ function greske(k: number, p: Podaci): Record<string, string> {
     if (p.povod === "booking" && !p.izvodjac.trim()) g.izvodjac = "Kako se zove izvođač ili projekat?";
     if (p.povod === "press" && !p.medij.trim()) g.medij = "Za koji medij pišeš?";
   }
-  if (k === 2 && p.povod !== "rezervacija" && p.poruka.trim().length < 10) g.poruka = "Napiši bar jednu rečenicu.";
+  // poruka nikad nije obavezna (Pavle 02.12.2026)
   if (k === 3) {
     if (!p.ime.trim()) g.ime = "Upiši ime.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email.trim())) g.email = "Proveri e-mail adresu.";
@@ -331,7 +331,7 @@ export default function KontaktForma() {
           {/* 03 Poruka */}
           {korak === 2 && (
             <div className="mt-8">
-              <Polje id="poruka" label="Poruka" greska={g.poruka} opciono={p.povod === "rezervacija"}>
+              <Polje id="poruka" label="Poruka" opciono>
                 <textarea
                   id="poruka"
                   rows={7}
