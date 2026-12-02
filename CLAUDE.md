@@ -64,7 +64,7 @@ WHP kartice (svetle, `.tex-noise`, oznaka od ivice kartice), cross-line ispod na
   dok je prazno, poslednje dugme otvara SMS ka klubu. Mejl kluba još nemamo.
 - `/o-nama`: klijentov tekst (`data/onama.ts`, preveden), hronologija pored table „ПОНТОН" sa splava, filozofija +
   pravila (`principi` iz About.tsx), karusel, kartice svih lokala (`components/LokalKartica.tsx`, deli se sa stranama lokala).
-Meni: Prostor, O nama, Lokali, Galerija, Kontakt; strane lokala su manje podstavke ispod „Lokali" (Pavle 02.12.: ravna lista je bila nabudžena). Polja forme imaju stalan obrub, poruka nije obavezna.
+Meni: Početna, O nama, Lokali, Galerija, Kontakt; strane lokala su manje podstavke ispod „Lokali" (Pavle 02.12.: ravna lista je bila nabudžena). Polja forme imaju stalan obrub, poruka nije obavezna.
 
 **Nav i footer su po WHP-u na celom sajtu** (23.11.2026): ikonica od tačkica koja se pretvara u X,
 žuti panel zdesna sa stavkama koje ulaze redom; footer uvučen 12,5 % sa belom hatch trakom koja raste,

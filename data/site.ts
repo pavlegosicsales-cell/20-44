@@ -30,7 +30,7 @@ export const site = {
     { naziv: "RA", href: "https://ra.co/clubs" },
   ],
   nav: [
-    { naziv: "Prostor", href: "/#kuca" },
+    { naziv: "Početna", href: "/" },
     { naziv: "O nama", href: "/o-nama" },
     { naziv: "Lokali", href: "/#lokali" },
     { naziv: "Galerija", href: "/galerija" },
