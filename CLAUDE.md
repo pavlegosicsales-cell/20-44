@@ -59,6 +59,8 @@ WHP kartice (svetle, `.tex-noise`, oznaka od ivice kartice), cross-line ispod na
   (strane lokala linkuju „Sve fotografije u galeriji"), masonry kolone, pregled preko celog ekrana kroz portal u body
   (z-200, iznad nava). Nove fotke sa Drive-a: originali van repoa u `../slike/` (TIFF do 37 MB), web u
   `public/images/galerija/` (basta-*, klub-*, kuca-*).
+  Vukosava bar (04.12.2026): 26 fotki u `public/images/vukosava/` (originali van repoa u `../vukosava bar slike/`);
+  `vuk-sala.jpg` je slika lokala. Vukosava još nema svoju stranu ni klijentov tekst.
 - `/kontakt`: `components/KontaktForma.tsx`, čarobnjak u 5 koraka (povod kao WHP žute info kartice → detalji po
   povodu → poruka → kontakt → pregled sa „Izmeni"). Šalje na `site.formaUrl` (Google Apps Script, još prazno);
   dok je prazno, poslednje dugme otvara SMS ka klubu. Mejl kluba još nemamo.

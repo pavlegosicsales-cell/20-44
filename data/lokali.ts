@@ -71,7 +71,7 @@ export const lokali: Lokal[] = [
     kratko: "Bar, sprat iznad",
     opis:
       "Sprat iznad podijuma. Mirniji ton, isti duh — mesto gde se razgovor čuje, a muzika i dalje vodi.",
-    slika: "/images/lokal-vukosava-bar.jpg",
+    slika: "/images/vukosava/vuk-sala.jpg",
     hotspot: { points: "44,158 468,158 468,590 44,590" },
   },
   {

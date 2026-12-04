@@ -51,10 +51,41 @@ const kuca: Fotka[] = [
   { src: G + "kuca-hodnik.jpg", alt: "Gužva u hodniku pod crvenim neonskim linijama", w: 1336, h: 2000, lokal: "kuca" },
 ];
 
+// Vukosava bar (04.12.2026): originali van repoa u `20/vukosava bar slike/` (29 fotki, 3 skoro iste izostavljene)
+const V = "/images/vukosava/";
+const vukosava: Fotka[] = [
+  { src: V + "vuk-sala.jpg", alt: "Sala Vukosava bara, crveni neon iznad prolaza", w: 2000, h: 1325, lokal: "vukosava-bar" },
+  { src: V + "vuk-neon-gosti.jpg", alt: "Gosti za stolom uz neon u obliku sladoleda", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-pevacica.jpg", alt: "Pevačica za mikrofonom, gosti iza nje", w: 2000, h: 1325, lokal: "vukosava-bar" },
+  { src: V + "vuk-selfi.jpg", alt: "Selfi troje gostiju pod roze svetlom", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-neon-sladoled.jpg", alt: "Neon u obliku sladoleda na zidu od cigle", w: 1346, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-sank.jpg", alt: "Za šankom, polica sa flašama iza", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-stolovi.jpg", alt: "Gosti za stolovima, ogledala i lampe na zidu", w: 2000, h: 1326, lokal: "vukosava-bar" },
+  { src: V + "vuk-siluete.jpg", alt: "Siluete gostiju uz neon", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-pevacica-telefon.jpg", alt: "Pevačica sa telefonom za mikrofonom", w: 2000, h: 1326, lokal: "vukosava-bar" },
+  { src: V + "vuk-ogledalo-gosti.jpg", alt: "Gošće uz okrugli sto i ogledalo u ljubičastom svetlu", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-disko-kugla.jpg", alt: "Disko kugla u ljubičastom svetlu", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-poster-crveno.jpg", alt: "Uramljen poster u crvenom svetlu", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-neon-gost.jpg", alt: "Neon iznad gosta u šarenoj košulji", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-cvece.jpg", alt: "Pivo i plava vaza sa suvim cvećem", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-drugarice.jpg", alt: "Dve drugarice za stolom, gužva iza", w: 2000, h: 1327, lokal: "vukosava-bar" },
+  { src: V + "vuk-nastup.jpg", alt: "Nastup pod reflektorom, ljubičasto svetlo", w: 2000, h: 1337, lokal: "vukosava-bar" },
+  { src: V + "vuk-mikrofon.jpg", alt: "Devojka peva u ljubičastom svetlu", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-prolaz.jpg", alt: "Pogled kroz vrata na crveni neon i goste", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-vino.jpg", alt: "Čaša vina u ljubičastom svetlu", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-zid-slike.jpg", alt: "Zid od cigle sa slikama i neonom", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-prozor.jpg", alt: "Siluete gostiju uz prozor i zid od cigle", w: 2000, h: 1311, lokal: "vukosava-bar" },
+  { src: V + "vuk-ptice.jpg", alt: "Poster Hičkokovih „Ptica\" na zidu", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-ogledalo.jpg", alt: "Okruglo ogledalo na zidu od cigle", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-stolica.jpg", alt: "Stara stolica i ormarić u crvenom svetlu", w: 2000, h: 1333, lokal: "vukosava-bar" },
+  { src: V + "vuk-sveca.jpg", alt: "Sveća na stolu u polumraku", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: V + "vuk-flasa.jpg", alt: "Flaša likera na šanku", w: 1333, h: 2000, lokal: "vukosava-bar" },
+  { src: "/images/lokal-vukosava-bar.jpg", alt: "Vukosava bar", w: 1200, h: 1600, lokal: "vukosava-bar" },
+];
+
 const ostali: Fotka[] = [
   { src: "/images/lokal-bar-44.jpg", alt: "Bar 44", w: 1600, h: 1065, lokal: "bar-44" },
   { src: "/images/lokal-pizzeria.jpg", alt: "Pizzeria", w: 1024, h: 576, lokal: "pizzeria" },
-  { src: "/images/lokal-vukosava-bar.jpg", alt: "Vukosava bar", w: 1200, h: 1600, lokal: "vukosava-bar" },
 ];
 
 const izStrane = (slike: readonly { src: string; alt: string; w: number; h: number }[], lokal: string): Fotka[] =>
@@ -66,6 +97,7 @@ const grupe: Fotka[][] = [
   izStrane(gore.slike, "lounge-bar"),
   izStrane(opservatorijum.slike, "opservatorijum"),
   izStrane(stajga.slike, "studio-stajga"),
+  vukosava,
   kuca,
   ostali,
 ];
@@ -89,8 +121,8 @@ export const filteri: { kljuc: string; naziv: string }[] = [
   { kljuc: "lounge-bar", naziv: "GORE Lounge" },
   { kljuc: "opservatorijum", naziv: "Opservatorijum" },
   { kljuc: "studio-stajga", naziv: "Studio Štajga" },
-  { kljuc: "bar-44", naziv: "Bar 44" },
   { kljuc: "vukosava-bar", naziv: "Vukosava bar" },
+  { kljuc: "bar-44", naziv: "Bar 44" },
   { kljuc: "pizzeria", naziv: "Pizzeria" },
   { kljuc: "kuca", naziv: "Detalji kuće" },
 ].filter((f) => fotke.some((x) => x.lokal === f.kljuc));
