@@ -123,30 +123,47 @@ export default function ONamaPage() {
           </div>
         </section>
 
-        {/* Filozofija: žuti panel + pravila kuće */}
-        <section className="relative z-10 border-t border-line px-5 py-20 md:px-8 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div data-reveal className="tex-noise relative self-start bg-accent px-5 py-[30px] text-ink md:px-[30px] md:py-10">
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest">[ Filozofija ]</p>
-              <h2 className="font-black uppercase leading-[0.95] tracking-tight" style={{ fontSize: "clamp(1.75rem, 2.6vw, 2.4rem)" }}>
-                Nije klasičan klub.
-              </h2>
-              <p className="mt-4 text-[0.95rem] font-bold leading-snug">
+        {/* Filozofija + pravila (08.12.2026, Pavle: „mnogo ružno“). Po WHP-u:
+            - WHP home .stack-section: fotka preko cele širine (ugašena u crno-belo, maska ka crnoj), krupan naslov preko nje
+            - WHP /information .info-link: žute kartice 2:1 sa zrnom, tekst dole desno → 6 pravila, broj gore levo */}
+        <section className="relative z-10 overflow-hidden border-t border-line" aria-labelledby="filozofija">
+          {/* Bez zrna/sloja preko fotke: siva magla je zabranjena. Kontrast gore, maska ka čistoj crnoj. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[min(100vh,820px)]"
+            style={{ maskImage: "linear-gradient(to bottom, #000 25%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, #000 25%, transparent 100%)" }}
+          >
+            <div className="absolute inset-0 opacity-70 [filter:grayscale(1)_contrast(1.4)_brightness(0.95)]">
+              <ImgReveal src="/images/galerija/klub-ruke-gore.jpg" alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 30%" }} />
+            </div>
+          </div>
+
+          <div data-reveal="whp" className="relative mx-auto max-w-[1600px] px-5 pb-20 pt-24 md:px-[30px] md:pb-28 md:pt-40 lg:pl-[12.5%]">
+            <p className="mb-6 font-mono text-xs uppercase tracking-widest text-accent">[ Filozofija ]</p>
+            <h2 id="filozofija" className="font-black uppercase leading-[0.88] tracking-tighter" style={{ fontSize: "clamp(3rem, 8.5vw, 8.5rem)" }}>
+              <span className="text-tex block">Nije klasičan</span>
+              <span className="block font-medium text-bone/85">klub.</span>
+            </h2>
+            <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
+              <p className="max-w-md text-lg font-bold leading-snug md:text-xl">
                 Muzika, atmosfera i zajednica uvek su ispred komercijalnog noćnog provoda.
               </p>
-              <span aria-hidden="true" className="tick-ruler absolute bottom-0 left-5 h-[15px] w-[180px] md:left-[30px]" />
+              <p className="font-mono text-xs uppercase tracking-widest text-ash md:pr-[12.5%]">[ Šest pravila kuće ]</p>
             </div>
-            <div>
-              <p className="mb-5 font-mono text-xs uppercase tracking-widest text-accent">[ Šest pravila ]</p>
-              <ol data-reveal-group className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                {principi.map((p, i) => (
-                  <li key={p} className="flex items-start gap-3 border-t border-bone/15 pt-3">
-                    <span className="text-3xl font-black leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="pt-0.5 text-[0.95rem] font-bold uppercase leading-snug">{p}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+
+            <ol data-reveal-group className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-5 md:mt-16 lg:mr-[6%] lg:grid-cols-3" aria-label="Pravila kuće">
+              {principi.map((p, i) => (
+                <li
+                  key={p}
+                  className="tex-noise flex min-h-[96px] flex-col justify-between gap-4 bg-accent p-4 text-ink sm:aspect-[2/1] sm:p-5 md:p-6"
+                >
+                  <span className="font-mono text-xs font-bold tracking-widest">{String(i + 1).padStart(2, "0")} / 06</span>
+                  <span className="self-end text-right font-black uppercase leading-[1.05] tracking-tight" style={{ fontSize: "clamp(1.05rem, 1.6vw, 1.45rem)" }}>
+                    {p}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
