@@ -10,19 +10,17 @@ import { ArrowRight } from "@/components/icons";
   različite širine pa su se previše gubile); scroller ide do desne ivice ekrana,
   pa sledeći slajd "viri" (WHP: .slick-list { overflow: visible }).
   Strelice i tačkice su okrugle kao na WHP-u (izuzetak od "sharp" pravila, odluka 23.11.2026).
-  `arrowsSide`: strelice desno na sredini visine, jedna iznad druge (WHP .image-carousel);
-  inače dole desno pored tačkica (WHP .event-carousel).
+  Strelice su uvek dole desno pored tačkica (WHP .event-carousel). Bočne strelice na sredini
+  visine su izbačene 08.12.2026: stajale su preko slajda koji viri (Pavle: „ne smeju biti ovde“).
 */
 export default function Carousel({
   children,
   label,
   slideClassName = "",
-  arrowsSide = false,
 }: {
   children: React.ReactNode;
   label: string;
   slideClassName?: string;
-  arrowsSide?: boolean;
 }) {
   const slides = Children.toArray(children);
   const scroller = useRef<HTMLDivElement>(null);
@@ -192,9 +190,6 @@ export default function Carousel({
             </div>
           ))}
         </div>
-        {arrowsSide && (
-          <div className="absolute right-0 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 max-sm:hidden">{arrows}</div>
-        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-4">
@@ -213,8 +208,7 @@ export default function Carousel({
             </li>
           ))}
         </ol>
-        {/* Bočne strelice se na telefonu sele dole, pored tačkica */}
-        <div className={`flex gap-2 ${arrowsSide ? "sm:hidden" : ""}`}>{arrows}</div>
+        <div className="flex shrink-0 gap-2">{arrows}</div>
       </div>
     </div>
   );

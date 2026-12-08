@@ -114,7 +114,7 @@ export default function InteractiveHouse() {
     >
       <div className="mx-auto max-w-6xl">
         <div
-          data-reveal
+          data-reveal="whp"
           className="mb-4 flex flex-col justify-between gap-4 md:flex-row md:items-end"
         >
           <div>

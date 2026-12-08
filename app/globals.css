@@ -347,6 +347,23 @@
   transform: none;
 }
 
+/* WHP News + updates (izvučeno iz njihovog CSS-a 08.12.2026): .article ulazi fadeInUpCalendar
+   (40px, 1200ms, cubic-bezier(.33,1,.68,1)), a slika u njemu se smiruje sa scale(1.2) na 1
+   za 1800ms cubic-bezier(.72,0,.19,1). Kod nas: data-reveal="whp" + .whp-zoom na omotaču slike. */
+[data-reveal="whp"] {
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.33, 1, 0.68, 1), transform 1.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.whp-zoom {
+  opacity: 0;
+  transform: scale(1.2);
+  transition: opacity 1.8s cubic-bezier(0.72, 0, 0.19, 1), transform 1.8s cubic-bezier(0.72, 0, 0.19, 1);
+}
+.is-in .whp-zoom {
+  opacity: 1;
+  transform: none;
+}
+
 /* Stagger: deca kontejnera ulaze redom */
 [data-reveal-group] > * {
   opacity: 0;
@@ -621,6 +638,11 @@
   .img-load.img-in.poster-slide {
     opacity: 1;
     animation: none;
+  }
+  .whp-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .reveal-color {
     transition: none;

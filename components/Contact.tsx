@@ -11,7 +11,7 @@ export default function Contact() {
           <TextType text="[ Kontakt ]" as="span" loop={false} startOnVisible typingSpeed={55} cursorCharacter="_" />
         </p>
         <h2
-          data-reveal
+          data-reveal="whp"
           className="text-tex max-w-3xl font-black uppercase leading-[0.92] tracking-tighter"
           style={{ fontSize: "clamp(2rem, 6vw, 4.5rem)" }}
         >

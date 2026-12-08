@@ -1,6 +1,7 @@
 import { site } from "@/data/site";
 import { stranaLinkovi } from "@/data/lokali";
 import FooterEmblem from "@/components/FooterEmblem";
+import { Crosshair } from "@/components/whp";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
 /*
@@ -28,6 +29,33 @@ export default function Footer() {
         {/* Znak */}
         <div className="pr-5 pt-12 lg:w-[42.85%] lg:pr-0 lg:pt-0">
           <FooterEmblem className="block w-full max-w-[540px] text-bone" />
+
+          {/* Mapa (Pavle 08.12.2026): Google embed bez ključa, ugašen u crno-belo da ne iskače
+              iz palete; žuti nišan preko centra (tu je adresa), ceo okvir oštar. */}
+          <div className="mt-10 max-w-[540px]">
+            <p className="mb-2 flex justify-between gap-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-ash">
+              <span>[ Lokacija ]</span>
+              <span>{site.adresa.koordinate}</span>
+            </p>
+            <div className="relative aspect-[16/9] border border-line bg-panel">
+              <iframe
+                title={`Mapa: ${site.adresa.ulica}, ${site.adresa.grad}`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(`${site.adresa.ulica}, ${site.adresa.grad}`)}&z=16&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full [filter:grayscale(1)_invert(0.92)_contrast(0.9)]"
+              />
+              <Crosshair className="pointer-events-none absolute left-1/2 top-1/2 !h-10 !w-10 -translate-x-1/2 -translate-y-1/2 !text-accent" />
+            </div>
+            <a
+              href={site.mapaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block font-mono text-[0.62rem] uppercase tracking-[0.2em] text-accent transition-colors hover:text-bone"
+            >
+              {site.adresa.ulica} · {site.adresa.deo} · Otvori mapu ↗
+            </a>
+          </div>
         </div>
 
         {/* Linkovi, mreže i potpis, sa uglovima (WHP square-edge) */}

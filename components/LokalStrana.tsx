@@ -149,7 +149,7 @@ export default function LokalStrana({ s }: { s: StranaLokala }) {
                 </p>
                 <SectionalTitle jak={s.galerija.jak} slab={s.galerija.slab} />
               </div>
-              <Carousel label={`Fotografije — ${s.naziv}`} arrowsSide>
+              <Carousel label={`Fotografije — ${s.naziv}`}>
                 {s.slike.map((f) => (
                   <figure
                     key={f.src}

@@ -5,7 +5,7 @@ import { Crosshair } from "@/components/whp";
 
 /*
   Lokali po WHP "News + updates" bloku (početna):
-  levo naslov u dva reda (31.25 %, desno poravnat), desno lista (68.75 %) sa isprekidanom
+  levo naslov „Lokali“ (31.25 %, desno poravnat; WHP-ov drugi red „+ updates“ ovde nema smisla), desno lista (68.75 %) sa isprekidanom
   vertikalom i nišanima na granicama. Članci naizmenično:
   - side-feature (2.75:1): kvadratna slika 36.36 % levo koja se gasi udesno, tekst od 27.27 %
   - full-background: slika preko celog članka, gasi se udesno, tekst preko nje
@@ -21,8 +21,7 @@ export default function Lokali() {
             className="font-black uppercase leading-[0.95] tracking-tighter text-accent lg:sticky lg:top-28"
             style={{ fontSize: "clamp(2.1rem, 4.2vw, 3.8rem)" }}
           >
-            <span className="block">Lokali +</span>
-            <span className="block font-medium">spratovi</span>
+            Lokali
           </h2>
         </div>
 
@@ -36,7 +35,7 @@ export default function Lokali() {
               <article
                 key={l.slug}
                 id={`lokal-${l.slug}`}
-                data-reveal
+                data-reveal="whp"
                 className={`relative isolate mb-[30px] scroll-mt-24 ${side ? "min-h-[min(36vw,360px)] max-sm:min-h-0" : ""}`}
               >
                 <Crosshair className="absolute -left-2.5 -top-2.5 z-10" />
@@ -54,14 +53,18 @@ export default function Lokali() {
                     className="absolute left-0 top-0 -z-10 aspect-square w-[36.36%] overflow-hidden max-lg:w-[35.71%] max-sm:w-[42.85%]"
                     style={{ maskImage: "linear-gradient(to left, transparent 0%, #000c 50%)", WebkitMaskImage: "linear-gradient(to left, transparent 0%, #000c 50%)" }}
                   >
-                    <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 1024px) 45vw, 360px" className="object-cover" />
+                    <div className="whp-zoom absolute inset-0">
+                      <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 1024px) 45vw, 360px" className="object-cover" />
+                    </div>
                   </div>
                 ) : (
                   <div
                     className="absolute inset-0 -z-10 overflow-hidden"
                     style={{ maskImage: "linear-gradient(to left, transparent 0%, #0009 50%)", WebkitMaskImage: "linear-gradient(to left, transparent 0%, #0009 50%)" }}
                   >
-                    <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 1024px) 90vw, 990px" className="object-cover" />
+                    <div className="whp-zoom absolute inset-0">
+                      <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 1024px) 90vw, 990px" className="object-cover" />
+                    </div>
                   </div>
                 )}
 

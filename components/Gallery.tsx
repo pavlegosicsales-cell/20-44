@@ -23,23 +23,27 @@ export default function Gallery() {
   return (
     <section id="galerija" className="relative overflow-x-clip border-t border-line bg-ink px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <div data-reveal className="mb-10">
+        <div data-reveal="whp" className="mb-10">
           <p className="mb-5 font-mono text-xs uppercase tracking-widest text-accent">
             <TextType text="[ Galerija ]" as="span" loop={false} startOnVisible typingSpeed={55} cursorCharacter="_" />
           </p>
           <SectionalTitle jak="Fotografija" slab="umesto reklame" />
         </div>
-        <Carousel label="Galerija 20/44" arrowsSide>
+        <div data-reveal="whp">
+        <Carousel label="Galerija 20/44">
           {slike.map((s) => (
             <figure
               key={s.src}
               className="relative h-[min(68vh,640px)] overflow-hidden border border-line"
               style={{ aspectRatio: `${s.w} / ${s.h}`, maxWidth: "85vw" }}
             >
-              <ImgReveal src={s.src} alt={s.alt} fill sizes="(max-width: 640px) 85vw, 1100px" className="object-cover" />
+              <div className="whp-zoom absolute inset-0">
+                <ImgReveal src={s.src} alt={s.alt} fill sizes="(max-width: 640px) 85vw, 1100px" className="object-cover" />
+              </div>
             </figure>
           ))}
         </Carousel>
+        </div>
         <ViewAll href="/galerija">Sve fotografije, po lokalima</ViewAll>
       </div>
     </section>

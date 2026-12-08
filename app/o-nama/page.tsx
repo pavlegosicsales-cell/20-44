@@ -5,6 +5,7 @@ import BgLetters from "@/components/BgLetters";
 import PageHero from "@/components/PageHero";
 import ImgReveal from "@/components/ImgReveal";
 import Carousel from "@/components/Carousel";
+import Hronologija from "@/components/Hronologija";
 import LokalKartica from "@/components/LokalKartica";
 import TextType from "@/components/ui/text-type";
 import { SectionalTitle, ViewAll } from "@/components/whp";
@@ -117,20 +118,7 @@ export default function ONamaPage() {
               <h2 id="hronologija" className="sr-only">
                 Hronologija
               </h2>
-              <ol data-reveal-group className="mt-8 px-5 md:px-[30px]">
-                {onama.hronologija.map((h, i) => (
-                  <li key={h.kad} className="border-t border-line py-6">
-                    <p className="font-mono text-xs uppercase tracking-widest text-smoke">{String(i + 1).padStart(2, "0")}</p>
-                    <p
-                      className={`mt-2 font-black uppercase leading-none tracking-tighter ${i === onama.hronologija.length - 1 ? "text-accent" : "text-tex"}`}
-                      style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.9rem)" }}
-                    >
-                      {h.kad}
-                    </p>
-                    <p className="mt-2 max-w-md font-bold uppercase leading-snug">{h.sta}</p>
-                  </li>
-                ))}
-              </ol>
+              <Hronologija stavke={onama.hronologija} />
             </div>
           </div>
         </section>
@@ -171,7 +159,7 @@ export default function ONamaPage() {
               </p>
               <SectionalTitle jak="Više" slab="scena" />
             </div>
-            <Carousel label="Fotografije 20/44" arrowsSide>
+            <Carousel label="Fotografije 20/44">
               {karusel.map((f) => (
                 <figure
                   key={f.src}
