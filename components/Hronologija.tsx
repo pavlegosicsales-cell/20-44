@@ -64,12 +64,14 @@ export default function Hronologija({ stavke }: { stavke: readonly { kad: string
               />
               <div className={`transition-opacity duration-500 ${on ? "opacity-100" : "opacity-35"}`}>
                 <p className="font-mono text-xs uppercase tracking-widest text-smoke">{String(i + 1).padStart(2, "0")}</p>
-                <p
-                  className={`mt-2 font-black uppercase leading-none tracking-tighter ${poslednja ? "text-accent" : "text-tex"}`}
-                  style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.9rem)" }}
-                >
-                  {h.kad}
-                </p>
+                <div className="mt-2">
+                  <p
+                    className={`font-black uppercase leading-none tracking-tighter ${poslednja ? "text-accent" : "text-tex"}`}
+                    style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.9rem)" }}
+                  >
+                    {h.kad}
+                  </p>
+                </div>
                 <p className="mt-2 max-w-md font-bold uppercase leading-snug">{h.sta}</p>
               </div>
             </li>

@@ -165,29 +165,42 @@ export default function LokalStrana({ s }: { s: StranaLokala }) {
           </section>
         )}
 
-        {/* Ritam (traka od 2–3 polja) */}
+        {/* Ritam (09.12.2026, Pavle: „mnogo gadno“ za staru traku od 3 polja). WHP editorijal: svaka reč
+            ogroman red preko cele širine, mono oznaka levo; poslednja reč na žutoj .tag-bleed traci do
+            leve ivice ekrana (kao oznaka „Hronologija“ / WHP event tag). */}
         {ritam.length > 0 && (
-          <section aria-label={s.zavrsna ?? s.naziv} className="relative z-10 border-t border-line">
-            {/* Tri polja idu u red tek od 1024px (na tabletu su preuska za duže reči), dva od 768px */}
-            <div data-reveal-group className={`mx-auto grid max-w-6xl ${ritam.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
-              {ritam.map((r, i) => (
-                <div
-                  key={r.kad}
-                  className={`border-line px-5 py-12 md:px-8 md:py-16 ${
-                    i > 0 ? (ritam.length === 3 ? "border-t lg:border-l lg:border-t-0" : "border-t md:border-l md:border-t-0") : ""
-                  }`}
-                >
-                  <p className="font-mono text-xs uppercase tracking-widest text-smoke">
-                    {String(i + 1).padStart(2, "0")} · {r.kad}
-                  </p>
-                  <p
-                    className={`mt-3 font-black uppercase leading-none tracking-tighter ${i === ritam.length - 1 ? "text-accent" : "text-tex"}`}
-                    style={{ fontSize: dugaRec ? "clamp(1.9rem, 3.2vw, 3rem)" : "clamp(2.25rem, 4vw, 3.75rem)" }}
-                  >
-                    {r.sta}
-                  </p>
-                </div>
-              ))}
+          <section aria-label={s.zavrsna ?? s.naziv} className="relative z-10 overflow-x-clip border-t border-line py-16 md:py-24">
+            <div className="mx-auto max-w-[1600px] px-5 md:px-[30px] lg:pl-[12.5%]">
+              <p className="mb-6 font-mono text-xs uppercase tracking-widest text-accent md:mb-10">[ Ritam ]</p>
+              <ol data-reveal-group>
+                {ritam.map((r, i) => {
+                  const poslednji = i === ritam.length - 1;
+                  return (
+                    <li
+                      key={r.kad}
+                      className="grid items-center gap-2 border-t border-line py-5 md:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] md:gap-0 md:py-7"
+                    >
+                      <p
+                        className={`relative z-10 font-mono text-xs uppercase tracking-widest md:pr-8 md:text-right ${
+                          poslednji ? "text-smoke md:text-ink" : "text-smoke"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")} · {r.kad}
+                      </p>
+                      <div>
+                        <span
+                          className={`inline-block font-black uppercase leading-[0.92] tracking-tighter ${
+                            poslednji ? "tag-bleed tex-noise bg-accent py-1 pr-5 text-ink md:pr-8" : "text-tex"
+                          }`}
+                          style={{ fontSize: dugaRec ? "clamp(2.4rem, 7vw, 6.5rem)" : "clamp(2.75rem, 8.5vw, 7.75rem)" }}
+                        >
+                          {r.sta}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
           </section>
         )}
