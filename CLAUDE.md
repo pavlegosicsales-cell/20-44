@@ -84,6 +84,14 @@ kao na WHP-u (Pavle, 23.11.2026). Sve ostalo ostaje bez zaobljenja. Serif i WHP 
 Pravilo: strana „u stilu" reference = prvo site-teardown reference (postojeći su u `research/`), pa gradnja.
 Nav linkovi su `/#sekcija` da bi radili i sa podstrana.
 
+**08.12.2026:** karusel više nema bočne strelice (stajale su preko slajda koji viri), sve su dole desno pored
+tačkica i nacrtane kao WHP krug (`StrelicaKrug` u `components/whp.tsx`, isti i u pregledu galerije).
+Naslov liste lokala je samo „Lokali" (WHP-ovo „+ updates" nema smisla). Footer ima tamnu Google mapu sa žutim
+nišanom. `/o-nama` hronologija (`components/Hronologija.tsx`) ima liniju koja se puni na skrol. Početna koristi
+WHP News + updates ulaz: `data-reveal="whp"` (40px, 1,2 s) + `.whp-zoom` na omotaču slike (1.2 → 1, 1,8 s).
+`/kontakt` ima „Najčešća pitanja" po WHP /information (`components/CestaPitanja.tsx`, `data/pitanja.ts`), samo
+od činjenica koje već postoje; starosna granica, ulaz i slično čekaju klub.
+
 ## Brend i dizajn
 
 - Akcenat **žuta #FED11C** (namerno gazi crvenu iz brand profila); baza crno/sivo/belo, skoro-crna #0a0b0b.

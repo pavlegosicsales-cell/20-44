@@ -1,7 +1,6 @@
 {
   "profile_version": "2026-12-08",
   "brief_for_next_session": "Nastavljaš rad na živom sajtu za 20/44, kultni beogradski underground klub elektronske muzike (Karađorđeva 44, Savamala). Sajt je gotov i objavljen; sada se dopunjava sadržajem koji stiže od klijenta (fotke, tekstovi) i sitnim izmenama koje Pavle traži na osnovu snimaka ekrana. Pre bilo kakvog rada: pročitaj CLAUDE.md u repou i povuci najnovije (`git pull site main`). Ne redizajniraj ništa bez zahteva; prati postojeći WHP dizajn jezik i obrasce u kodu.",
-
   "user": {
     "name": "Pavle",
     "language": "Srpski, latinica. Odgovaraj na srpskom. Komentari u kodu su na srpskom.",
@@ -16,7 +15,6 @@
       "Kad Pavle kaže „radi šta oćeš“ sa fotkama: sam rasporedi po lokalima, ubaci u galeriju, izaberi najbolje za lokal/početnu, pa javi raspored da može da ispravi."
     ]
   },
-
   "project": {
     "name": "20/44 (klijent ga zove „20/44“, nikad „20/40“)",
     "local_path": "c:/Users/pavle/Downloads/Claude Code/20/44",
@@ -41,7 +39,6 @@
     ],
     "testing": "Puppeteer skripte u .tmp/: overflow.mjs (prelivanje teksta i bočni skrol na 1440/1024/768/390 za sve strane, env PAGES), novestrane.mjs (galerija filteri + lightbox + ceo kontakt čarobnjak), poljashot.mjs, elshot.mjs, imgcheck.mjs, vukcheck.mjs. Pokretanje: CH=$(ls -d ~/.cache/puppeteer/chrome/*/chrome-win64/chrome.exe | tail -1) node .tmp/<skripta>.mjs"
   },
-
   "brand_and_design": {
     "inspiration": "thewarehouseproject.com (WHP), adaptirano. Teardownovi: research/2026-11-23-thewarehouseproject-podstrane-teardown.md (+ julski za početnu). Izvorni WHP HTML/CSS/JS u .tmp/whp/ (css.py izvlači pravila po regexu).",
     "colors": "Akcenat žuta #FED11C (namerno umesto WHP lime i umesto crvene iz brand profila). ink #0a0b0b, panel #151717, line #262929, smoke #6b6b6b, ash #9a9a9a, bone #f2f2f2.",
@@ -62,7 +59,6 @@
       "Sve što mora iznad nava (z-50) a nalazi se u z-10 sekciji ide kroz createPortal u body (lightbox galerije je z-200). Najviši globalni sloj je z-60, meni z-70/80."
     ]
   },
-
   "site_structure": {
     "routes": {
       "/": "Hero → InteractiveHouse (#kuca, „Jedna zgrada, više scena.“, SVG fasada sa 7 hotspotova + red „Van fasade: Potpalublje · Bašta“) → About (#o-nama, dva WHP cta-panela: Filozofija + Pravila kuće) → Marquee žanrova → Lokali (#lokali, WHP News+updates lista, svaki članak id=lokal-<slug>) → Gallery (#galerija karusel, ViewAll → /galerija) → Contact (#kontakt, dugme „Pošalji upit“ → /kontakt) → Footer",
@@ -74,7 +70,6 @@
     "menu": "Početna (/), O nama (/o-nama), Lokali (/#lokali) sa MANJIM podstavkama Opservatorijum, Studio Štajga, GORE Lounge (automatski iz lokala sa poljem `strana`), Galerija (/galerija), Kontakt (/kontakt). Pavle: ravna lista od 8 stavki je bila „nabudžena“; „Prostor“ izbačen iz menija. Žuto dugme „Prostor ↗“ u zaglavlju je ostalo (vodi na /#lokali). Footer čita isti site.nav + stranaLinkovi.",
     "data_files": "data/site.ts (adresa, telefon, radnoVreme, mapaUrl, formaUrl, socials, nav, zanrovi), data/lokali.ts (9 lokala; `slika` i `hotspot` su opcioni; `strana` daje dugme i stavku menija; izvozi stranaLinkovi)"
   },
-
   "lokali": {
     "01 Main klub": "prizemlje, centar; opis = klijentov tekst (house, disco, techno, electro, breaks)",
     "02 Bar 44": "prizemlje levo; opis NAŠ, 1 fotka",
@@ -87,14 +82,12 @@
     "09 Bašta": "engl. „Garden“, letnji prostor na otvorenom. Van fasade. Slika basta-koncert-3.jpg, 8 fotki u galeriji.",
     "note": "Potpalublje i Bašta su na početku bili izbačeni jer se ne vide na crtežu fasade, a ne zato što ne postoje; vraćeni 01.12.2026 iz klijentovog engleskog teksta."
   },
-
   "content_facts_from_client": {
     "history": "Osnovan 2009; 15 godina na splavu na Savi; 2024. preseljenje u Karađorđevu 44 (isti duh, poznata lica, muzički identitet). Danas prostor na više nivoa. „Jedna zgrada, više scena, jedan 20/44.“",
     "phone": "+381 60 078 0700 (u site.telefon; na sajtu u Kontaktu, footeru i na /kontakt)",
     "address": "Karađorđeva 44, Savamala, Beograd; koordinate 44.8168°N /// 20.4489°E",
     "translation_policy": "Sajt je samo na srpskom (latinica). Engleski klijentovi tekstovi se prevode; ćirilica se preslovljava. Činjenice se ne dopisuju."
   },
-
   "assets": {
     "rule": "Originali ostaju VAN repoa ili u brand assets/; u public/images idu umanjene verzije (najduža strana 2000px, JPG q80, EXIF transpose) – Python PIL.",
     "folders": {
@@ -105,7 +98,6 @@
     },
     "how_photos_arrive": "Pavle šalje snimak Drive foldera (deljen, privatan – gdown ne radi, Chrome ekstenzija često nije povezana) ili lepi fotke u čet. Iste fotke obično stavi lokalno: prvo traži folder u Claude Code/20/ (npr. „slike“, „vukosava bar slike“) ili u Downloads/ (fotke nalepljene u čet završe kao Downloads/1796…jpg; proveri po dimenzijama). Pravi contact sheet (PIL) da vidiš šta je šta."
   },
-
   "decisions_log": [
     "23.11.2026: Nav, footer, početna i strane lokala po WHP-u; okrugle strelice/tačkice dozvoljene; serif i teget odbijeni.",
     "01.12.2026: Galerija 20/44 → Institut Opservatorijum; strane /opservatorijum i /stajga; zajednički šablon LokalStrana.",
@@ -113,19 +105,52 @@
     "02.12.2026: /galerija sa filterima, /kontakt čarobnjak, /o-nama; nav linkovi na strane umesto sekcija.",
     "02.12.2026: Meni – lokali kao podstavke ispod „Lokali“; „Početna“ umesto „Prostor“; polja forme vidljiva i pre klika; poruka nije obavezna.",
     "02.12.2026: Pavle hoće da forma šalje na MEJL, ne SMS – čeka se mejl kluba.",
-    "04.12.2026: Vukosava fotke u galeriju i kao slika lokala."
+    "04.12.2026: Vukosava fotke u galeriju i kao slika lokala.",
+    "08.12.2026: Strelice karusela dole desno, WHP krug sa drškom (StrelicaKrug); bočne strelice izbačene.",
+    "08.12.2026: „Lokali + spratovi\" → „Lokali\"; mapa u footeru; hronologija sa linijom na skrol; WHP ulaz (data-reveal=\"whp\", .whp-zoom) na početnoj.",
+    "08.12.2026: /kontakt Najčešća pitanja (data/pitanja.ts), samo postojeće činjenice.",
+    "08.12.2026: WHP pozadinska fotka (silueta, teget) NIJE preuzeta: tuđe autorsko delo + teget je ranije odbijen."
   ],
-
   "open_items_waiting_on_client": [
-    {"item": "Mejl kluba za upite", "priority": 1, "then": "Napravi Google Apps Script backend (skill form-backend-setup, isti sistem kao Deko Pro/Pasha), upiši URL u site.formaUrl; dugme se samo vraća na „Pošalji“. Forma već šalje JSON (text/plain, no-cors) sa poljima povod, lokal, datum, brojLjudi, izvodjac, link, medij, poruka, ime, email, telefon, izvor. Do tada fallback = SMS na broj kluba."},
-    {"item": "Tekst o Vukosava baru", "priority": 2, "then": "Napravi /vukosava preko LokalStrana (fotke već postoje), dodaj `strana` u data/lokali.ts – meni i footer se sami ažuriraju."},
-    {"item": "Fotke Potpalublja", "priority": 3},
-    {"item": "RA link (Resident Advisor stranica kluba)", "priority": 4, "note": "site.socials RA trenutno vodi na generičko https://ra.co/clubs"},
-    {"item": "Tekstovi i dodatne fotke za Bar 44 i Pizzeriju", "priority": 5},
-    {"item": "Domen", "priority": 6},
-    {"item": "Potvrde", "list": ["radno vreme (pet 23–06, sub 23–08, ned–čet po programu) – nije jasno da li je od klijenta", "Opservatorijum = bivša Galerija 20/44", "imena Potpalublje/Bašta vs Subdeck/Garden", "raspored fotki: mural → Bašta; hodnik, neon „harmony of chaos“, tabla ПОНТОН → Detalji kuće", "stare fotke club-1..7: Karađorđeva ili splav?", "ispraviti „u vakumu“ → „u vakuumu“?"]}
+    {
+      "item": "Mejl kluba za upite",
+      "priority": 1,
+      "then": "Napravi Google Apps Script backend (skill form-backend-setup, isti sistem kao Deko Pro/Pasha), upiši URL u site.formaUrl; dugme se samo vraća na „Pošalji“. Forma već šalje JSON (text/plain, no-cors) sa poljima povod, lokal, datum, brojLjudi, izvodjac, link, medij, poruka, ime, email, telefon, izvor. Do tada fallback = SMS na broj kluba."
+    },
+    {
+      "item": "Tekst o Vukosava baru",
+      "priority": 2,
+      "then": "Napravi /vukosava preko LokalStrana (fotke već postoje), dodaj `strana` u data/lokali.ts – meni i footer se sami ažuriraju."
+    },
+    {
+      "item": "Fotke Potpalublja",
+      "priority": 3
+    },
+    {
+      "item": "RA link (Resident Advisor stranica kluba)",
+      "priority": 4,
+      "note": "site.socials RA trenutno vodi na generičko https://ra.co/clubs"
+    },
+    {
+      "item": "Tekstovi i dodatne fotke za Bar 44 i Pizzeriju",
+      "priority": 5
+    },
+    {
+      "item": "Domen",
+      "priority": 6
+    },
+    {
+      "item": "Potvrde",
+      "list": [
+        "radno vreme (pet 23–06, sub 23–08, ned–čet po programu) – nije jasno da li je od klijenta",
+        "Opservatorijum = bivša Galerija 20/44",
+        "imena Potpalublje/Bašta vs Subdeck/Garden",
+        "raspored fotki: mural → Bašta; hodnik, neon „harmony of chaos“, tabla ПОНТОН → Detalji kuće",
+        "stare fotke club-1..7: Karađorđeva ili splav?",
+        "ispraviti „u vakumu“ → „u vakuumu“?"
+      ]
+    }
   ],
-
   "next_priorities": [
     "Kad stigne mejl: Apps Script + formaUrl, pa proba slanja (upozori da proba stiže klijentu).",
     "Kad stigne tekst Vukosave: strana /vukosava.",
