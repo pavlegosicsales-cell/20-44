@@ -307,7 +307,16 @@ export default function KontaktForma() {
               {(rezervacija || p.povod === "press") && (
                 <div className="grid gap-7 sm:grid-cols-2">
                   <Polje id="datum" label={p.povod === "press" ? "Rok ili datum" : "Datum"} greska={g.datum} opciono={p.povod === "press"}>
-                    <input id="datum" type="date" min={danas()} className={polje} value={p.datum} onChange={(e) => set("datum")(e.target.value)} />
+                    {/* iOS Safari: polje za datum ima svoju minimalnu širinu i izlazi iz okvira (Pavle 09.12.2026) →
+                        bez nativnog izgleda, min-w-0, datum levo kao u ostalim poljima */}
+                    <input
+                      id="datum"
+                      type="date"
+                      min={danas()}
+                      className={`${polje} block min-w-0 appearance-none text-left [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:leading-[46px]`}
+                      value={p.datum}
+                      onChange={(e) => set("datum")(e.target.value)}
+                    />
                   </Polje>
                   {rezervacija && (
                     <Polje id="brojLjudi" label="Broj ljudi" greska={g.brojLjudi}>
@@ -428,7 +437,8 @@ function Polje({
   children: React.ReactElement<{ "aria-invalid"?: boolean; "aria-describedby"?: string }>;
 }) {
   return (
-    <div>
+    // min-w-0: ćelija grida ne sme da se raširi na minimalnu širinu nativnog polja (iOS datum)
+    <div className="min-w-0">
       <label htmlFor={id} className={oznaka}>
         {label} {opciono && <span className="normal-case tracking-normal text-smoke/70">(nije obavezno)</span>}
       </label>
