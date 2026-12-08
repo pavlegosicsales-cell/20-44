@@ -4,6 +4,8 @@ import Footer from "@/components/Footer";
 import BgLetters from "@/components/BgLetters";
 import PageHero from "@/components/PageHero";
 import KontaktForma from "@/components/KontaktForma";
+import CestaPitanja from "@/components/CestaPitanja";
+import { pitanja } from "@/data/pitanja";
 import { ArrowUpRight, InstagramIcon, FacebookIcon } from "@/components/icons";
 import { site } from "@/data/site";
 import { opservatorijum } from "@/data/opservatorijum";
@@ -115,6 +117,8 @@ export default function KontaktPage() {
             </div>
           </aside>
         </div>
+
+        <CestaPitanja pitanja={pitanja} />
       </main>
       <Footer />
     </>

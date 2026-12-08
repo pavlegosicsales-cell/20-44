@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight } from "@/components/icons";
+import { StrelicaKrug } from "@/components/whp";
 
 /*
   Karusel po WHP-u (Slick: dots, arrows, draggable, infinite:false, 600ms), bez Slicka:
@@ -144,15 +144,18 @@ export default function Carousel({
   };
 
   const first = current;
+  // WHP strelica (sprite-sheet-26.svg, -82/-125px -224px; Pavle 08.12.2026 „ovakve strelice“):
+  // krug 2px, prozirna sredina, drška ide od ivice kruga do vrha šiljka.
   const arrow =
-    "flex h-9 w-9 items-center justify-center rounded-full border-2 border-accent bg-ink/80 text-accent transition-[opacity,background-color,color] duration-300 hover:bg-accent hover:text-ink disabled:pointer-events-none disabled:opacity-20";
+    "block h-10 w-10 rounded-full text-accent transition-[opacity,background-color,color] duration-300 hover:bg-accent hover:text-ink disabled:pointer-events-none disabled:opacity-20";
+  const glyph = (nazad: boolean) => <StrelicaKrug nazad={nazad} className="h-full w-full" />;
   const arrows = (
     <>
       <button type="button" onClick={() => step(-1)} disabled={edge.start} aria-label="Prethodno" className={arrow}>
-        <ArrowRight className="h-4 w-4 rotate-180" />
+        {glyph(true)}
       </button>
       <button type="button" onClick={() => step(1)} disabled={edge.end} aria-label="Sledeće" className={arrow}>
-        <ArrowRight className="h-4 w-4" />
+        {glyph(false)}
       </button>
     </>
   );

@@ -32,6 +32,24 @@ export function ViewAll({ href, children, external = false }: { href: string; ch
 }
 
 /* WHP nišan na isprekidanoj liniji liste (granica članaka). */
+/* WHP strelica u krugu (sprite-sheet-26.svg; Pavle 08.12.2026 „ovakve strelice“): krug 2px,
+   prozirna sredina, drška od ivice kruga do vrha šiljka. Boja = currentColor. */
+export function StrelicaKrug({ nazad = false, className = "" }: { nazad?: boolean; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className={`${nazad ? "-scale-x-100" : ""} ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <circle cx="20" cy="20" r="19" />
+      <path d="M1 20h26.5M20 12.5l8 7.5-8 7.5" />
+    </svg>
+  );
+}
+
 export function Crosshair({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" className={`h-5 w-5 text-bone/60 ${className}`} fill="none" stroke="currentColor" strokeWidth="1">

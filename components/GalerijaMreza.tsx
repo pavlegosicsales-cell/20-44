@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { fotke, filteri, type Fotka } from "@/data/galerija";
+import { StrelicaKrug } from "@/components/whp";
 
 /*
   /galerija: filteri po lokalima + mreža u kolonama (masonry) + pregled preko celog ekrana.
@@ -196,13 +197,11 @@ function StrelicaPregleda({ smer, onClick }: { smer: 1 | -1; onClick: () => void
       type="button"
       onClick={onClick}
       aria-label={smer === 1 ? "Sledeća fotografija" : "Prethodna fotografija"}
-      className={`absolute top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border-2 border-accent bg-ink/60 text-accent transition-colors duration-300 hover:bg-accent hover:text-ink max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0 ${
+      className={`absolute top-1/2 block h-12 w-12 -translate-y-1/2 rounded-full bg-ink/60 text-accent transition-colors duration-300 hover:bg-accent hover:text-ink max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0 ${
         smer === 1 ? "right-4 md:right-8" : "left-4 md:left-8"
       }`}
     >
-      <svg viewBox="0 0 24 24" className={`h-5 w-5 ${smer === -1 ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
+      <StrelicaKrug nazad={smer === -1} className="h-full w-full" />
     </button>
   );
 }
