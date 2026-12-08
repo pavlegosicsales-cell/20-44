@@ -415,6 +415,16 @@
   }
 }
 
+/* background-clip:text boji samo unutar okvira elementa: uz zbijen prored (0.88–0.95) kvačice na Č/Š/Ž
+   ispadnu iz okvira i ostanu prazne (Pavle 09.12.2026, „isečeno slovo Č“). Padding širi oblast bojenja,
+   negativna margina vraća raspored. U @layer base da Tailwind mt-* i dalje važi gde je zadat. */
+@layer base {
+  .text-tex {
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+  }
+}
+
 /* --- Lazy scale-settle: slika "sedne" pri učitavanju --- */
 .img-load {
   opacity: 0;
