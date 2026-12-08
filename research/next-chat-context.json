@@ -1,151 +1,134 @@
 {
-  "brief_for_next_session": "You are a senior web designer/developer continuing an in-progress build. Read this profile fully before acting. The project is a high-craft marketing website for a Belgrade underground techno club. It is already ~90% built, verified working via screenshots. Match the established design language and code patterns exactly; do not restart or redesign unprompted.",
+  "profile_version": "2026-12-08",
+  "brief_for_next_session": "Nastavljaš rad na živom sajtu za 20/44, kultni beogradski underground klub elektronske muzike (Karađorđeva 44, Savamala). Sajt je gotov i objavljen; sada se dopunjava sadržajem koji stiže od klijenta (fotke, tekstovi) i sitnim izmenama koje Pavle traži na osnovu snimaka ekrana. Pre bilo kakvog rada: pročitaj CLAUDE.md u repou i povuci najnovije (`git pull site main`). Ne redizajniraj ništa bez zahteva; prati postojeći WHP dizajn jezik i obrasce u kodu.",
 
   "user": {
-    "language": "Serbian (latinica). Respond in Serbian. Code/comments may be Serbian.",
-    "role": "Client/founder acting as product owner; hands-on, iterates feature-by-feature, has design taste.",
-    "communication": "Direct, short asks. Wants you proactive but not destructive. Confirms big/irreversible actions.",
-    "github": "pavlegosicsales-cell"
+    "name": "Pavle",
+    "language": "Srpski, latinica. Odgovaraj na srpskom. Komentari u kodu su na srpskom.",
+    "role": "Vodi izradu sajta za klijenta (20/44); prosleđuje tekstove i fotke od ljudi iz kluba. Osoba iz kluba sa kojom komunicira verovatno se zove Milivoje (nije potvrđeno).",
+    "style": "Kratke poruke, često samo snimak ekrana + par reči („ovo isto“, „slabo se vidi“, „nastavi“). Šalje nove poruke dok radiš; svaku obradi u istom potezu.",
+    "working_rules": [
+      "Ne pitaj da/ne. Kad je izmena proverena (typecheck + build prolaze, izmereno), commituj i pushuj bez pitanja. Pitaj samo za stvarne odluke koje ne možeš da zaključiš.",
+      "Opisi su za desktop; mobilnu adaptaciju radi sam, u istom potezu, bez javljanja.",
+      "Ne pitaj ono što možeš da pročitaš iz koda, foldera ili gita.",
+      "Strana „u stilu“ reference = prvo site-teardown reference (postojeći teardownovi su u research/), pa gradnja.",
+      "Meri, ne pogađaj: headless snimci umeju lažno da pokažu prazne reveal sekcije ili neučitane lazy slike. Proveri merenjem (getBoundingClientRect, img.complete, scrollWidth) pre nego što proglasiš bag.",
+      "Kad Pavle kaže „radi šta oćeš“ sa fotkama: sam rasporedi po lokalima, ubaci u galeriju, izaberi najbolje za lokal/početnu, pa javi raspored da može da ispravi."
+    ]
   },
 
   "project": {
-    "name": "20/44",
-    "what": "Official website (homepage first) for 20/44 — a cult underground electronic-music club in Belgrade.",
-    "location_root": "c:/Users/pavle/Downloads/Claude Code/20/44",
-    "framework_context": "Lives inside the WAT framework (Workflows-Agents-Tools). Skills/workflows are markdown SOPs in skills/ and workflows/. .tmp/ is disposable scratch.",
-    "status": "Homepage built and verified. Iterating on polish/assets."
-  },
-
-  "brand": {
-    "identity": "Underground electronic-music institution. Savamala, Belgrade. Relocated to Karadjordjeva 44 (late 2024).",
-    "address": "Karadjordjeva 44, Savamala, Beograd",
-    "coordinates": "44.8168°N /// 20.4489°E (note the /// separator convention)",
-    "philosophy": "Muzika je uvek ispred svega. Music/atmosphere/community over commercial nightlife.",
-    "tone": "Short sentences, no marketing cliches, focus on music/artists/experience. NEVER use: VIP, najluza zurka, ekskluzivan provod, najjaci klub, luksuz, influencer slang.",
-    "brand_profile_file": "CONTEXT/context profile (full JSON brand bible — read it).",
-    "socials": "Instagram @20_44.nightclub, Facebook klub2044, RA."
-  },
-
-  "design_system": {
-    "direction": "thewarehouseproject.com (dark industrial, grainy, technical annotations, torn edges). Adapted, NOT copied — accent swapped to brand yellow.",
-    "colors": {
-      "ink_base": "#0a0b0b (near-black, nudged off pure black for depth)",
-      "panel": "#151717",
-      "line": "#262929",
-      "smoke": "#6b6b6b",
-      "ash": "#9a9a9a",
-      "bone": "#f2f2f2 (text)",
-      "accent": "#FED11C (yellow — client decision; deliberately OVERRIDES the red #B5121B from brand profile). Warehouse uses lime #D8FF00; we use yellow."
+    "name": "20/44 (klijent ga zove „20/44“, nikad „20/40“)",
+    "local_path": "c:/Users/pavle/Downloads/Claude Code/20/44",
+    "framework": "WAT (Workflows-Agents-Tools), vidi WAT.md u repou. .tmp/ je scratch (puppeteer test skripte).",
+    "live_url": "https://20-44-phi.vercel.app",
+    "domain": "Nema sopstvenog domena još.",
+    "stack": "Next.js 16.2 (App Router, Turbopack, TS), React 19, Tailwind v4 (@theme tokeni u app/globals.css), gsap, framer-motion, ogl. Sve strane su statične (○).",
+    "git": {
+      "remote_site": "site = github pavlegosicsales-cell/20-44, grana main. VERCEL DEPLOYUJE ODAVDE.",
+      "remote_archive": "origin = pavlegosicsales-cell/AICONNECT, grana twenty-forty-four (arhiva; fetch refspec sužen samo na tu granu). Drži oba remota na istom commitu.",
+      "before_work": "git pull site main (Pavle radi sa desktopa i laptopa)",
+      "publish": "git push site HEAD:main && git push origin HEAD:twenty-forty-four",
+      "local_branch": "desktop = twenty-forty-four, laptop = main",
+      "warning": "Ne vezuj build i commit sa `;` – jednom je build pao (prolazna greška next/font), a commit/push je ipak otišao. Koristi && ili proveri build pa tek onda commituj.",
+      "commit_footer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     },
-    "fonts": "Archivo (bold grotesque, display+body via weights, UPPERCASE headings) + Geist Mono (technical labels/annotations). Loaded via next/font in app/layout.tsx.",
-    "style_rules": "SHARP (no rounded corners; global border-radius:0). Grainy. Diagonal hatch dividers. Torn/ragged section edges. Monochrome->color-on-hover gallery. Circular rotating badge/stamp. Full-screen yellow menu overlay.",
-    "global_overlays": "Fixed, pointer-events:none, applied site-wide in layout.tsx: .fx-grid (white line grid, cells 3:5 portrait rectangles 90x150px), .fx-dust (sparse white specks via feTurbulence thresholded), .fx-stain (large soft grungy clouds via low-freq feTurbulence), .grain (fine film grain). All procedural SVG/CSS (no image assets). Multi-speed parallax via animation-timeline:scroll(root). All respect prefers-reduced-motion.",
-    "motion": "150-300ms micro-interactions. Signature easing cubic-bezier(0.72,0,0.19,1). Scroll-reveal via [data-reveal]/[data-reveal-group] + IntersectionObserver adding .is-in. Badge intro on load. parallax-y on philosophy bg via animation-timeline:view().",
-    "textured_titles": ".text-tex utility = background-clip:text + feTurbulence texture (subtle eroded look). Applied ONLY to single-color display headings (NOT two-tone ones like About/Footer which have accent spans)."
+    "dev": "npm run dev → http://localhost:3000. Novi uređaj: node tools/setup.mjs (VS Code ga pokreće sam preko .vscode/tasks.json).",
+    "known_env_issues": [
+      "Nativni SWC fajl node_modules/@next/swc-win32-x64-msvc/next-swc.win32-x64-msvc.node ume da nestane (verovatno Defender). Simptom: „Turbopack is not supported… only WASM bindings“. Popravka: raspakuj %LOCALAPPDATA%/next-swc/swc-win32-x64-msvc-16.2.10.tgz (tar sa POSIX putanjama) i kopiraj .node u taj folder; npm install ga NE vraća.",
+      "Pokvaren Turbopack keš (.next/dev/cache SST missing) → obriši .next.",
+      "Build ponekad prolazno padne na „next/font/google queries have exactly one entry“; ponovi build."
+    ],
+    "testing": "Puppeteer skripte u .tmp/: overflow.mjs (prelivanje teksta i bočni skrol na 1440/1024/768/390 za sve strane, env PAGES), novestrane.mjs (galerija filteri + lightbox + ceo kontakt čarobnjak), poljashot.mjs, elshot.mjs, imgcheck.mjs, vukcheck.mjs. Pokretanje: CH=$(ls -d ~/.cache/puppeteer/chrome/*/chrome-win64/chrome.exe | tail -1) node .tmp/<skripta>.mjs"
   },
 
-  "tech_stack": {
-    "framework": "Next.js 16.2.10 (App Router, TypeScript, Turbopack)",
-    "react": "19.2.4",
-    "styling": "Tailwind v4 (theme in app/globals.css @theme; NOT tailwind.config). @tailwindcss/postcss.",
-    "images": "next/image; sharp available for processing source assets.",
-    "no_gsap": "Deliberately NO GSAP/jQuery. Use IntersectionObserver + CSS scroll-driven animations instead.",
-    "dev": "npm run dev -> http://localhost:3000",
-    "build_check": "npm run build (must pass; use it after changes)",
-    "screenshot_tool": "node tools/screenshot.mjs <url> <label> <width> -> saves to .tmp/screenshots/. Finds cached Chrome win64-149 in ~/.cache/puppeteer. For element/section shots write a quick inline puppeteer script in .tmp/."
+  "brand_and_design": {
+    "inspiration": "thewarehouseproject.com (WHP), adaptirano. Teardownovi: research/2026-11-23-thewarehouseproject-podstrane-teardown.md (+ julski za početnu). Izvorni WHP HTML/CSS/JS u .tmp/whp/ (css.py izvlači pravila po regexu).",
+    "colors": "Akcenat žuta #FED11C (namerno umesto WHP lime i umesto crvene iz brand profila). ink #0a0b0b, panel #151717, line #262929, smoke #6b6b6b, ash #9a9a9a, bone #f2f2f2.",
+    "fonts": "Archivo (300–900, latin + latin-ext) za sve display/tekst; Geist Mono za tehničke oznake ([ Oznaka ], brojevi, koordinate).",
+    "style": "„Sharp“: globalno border-radius:0 (u @layer base). IZUZETAK: strelice i tačkice karusela i krugovi društvenih mreža su okrugli kao na WHP-u.",
+    "rejected": "Serif fontovi i WHP teget pozadina su odbijeni. Maglovite/kontinualne overlay teksture su ZABRANJENE (klijent: „fuj, odvratno“). Dozvoljeno: retke diskretne oznake (tačkice sa tvrdim pragom, SVG ogrebotine .fx-stain), grid, fini .tex-noise (alfa 0.22/-0.05).",
+    "tone": "Kratke rečenice, fokus na muzici. Nikad „VIP“, „luksuz“, „najluđa žurka“.",
+    "whp_vocabulary_in_code": [
+      "components/whp.tsx: SectionalTitle (jak/slab dva reda + cross-line), ViewAll (link sa linijom do ivice ekrana), Crosshair",
+      ".tag-bleed (žuta oznaka do ivice ekrana), .tex-noise, .text-tex (teksturisan naslov), .tick-ruler, .rule-bar, .dash-v, .hatch-bone/.hatch-ink, .poster-slide, .gal-in (ulazna animacija), sve u app/globals.css sa reduced-motion izuzecima",
+      "BgLetters: ogromna bleda slova u pozadini sa parallaxom (WHP bg-flood)",
+      "PageHero: WHP editorijal naslov (nadnaslov, teksturisan naslov, title-detail linija, bledi kurzivni dekor)",
+      "Carousel: WHP Slick bez Slicka (scroll-snap, okrugle strelice, tačkice, prevlačenje mišem, neaktivni slajdovi 45 %)",
+      "LokalKartica: WHP event kartica (svetla, zrno, žuta oznaka)"
+    ],
+    "css_gotchas": [
+      "Neslojevit CSS u globals.css gazi Tailwind utilities: .img-load.img-in {opacity:1} gazi opacity klase na slici → opacity stavljaj na omotač.",
+      "Sve što mora iznad nava (z-50) a nalazi se u z-10 sekciji ide kroz createPortal u body (lightbox galerije je z-200). Najviši globalni sloj je z-60, meni z-70/80."
+    ]
   },
 
-  "architecture": {
-    "app": "app/layout.tsx (fonts, metadata, ScrollReveal, global fx overlays, grain), app/page.tsx (assembles sections), app/globals.css (theme + all utilities), app/icon.png (favicon = logo).",
-    "components_dir": "components/",
-    "components": {
-      "Nav": "fixed bar + off-top scrolled state (bg/blur when scrollY>30) + full-screen yellow menu overlay (Esc/scroll-lock).",
-      "Badge": "circular stamp: official 20/44 logo (public/images/logo.png) in center + rotating mono text ring.",
-      "Hero": "full-screen hero.jpg + dark gradient, centered Badge (badge-intro), tagline, yellow CTA, Scramble coordinates, corner crop marks. NO giant wordmark (logo carries it).",
-      "Scramble": "client; text resolves from random chars (WHP .scrambled equivalent).",
-      "Marquee": "infinite genre ticker (House/Techno/Minimal...).",
-      "InteractiveHouse": "SVG hotspots over public/images/house.png facade; hover->yellow tint, click->scrollIntoView(#lokal-<slug>). Accessible venue list beside it. Hotspot polygons in viewBox 1000x667 (data/lokali.ts).",
-      "About": "Filozofija; red bg image (philosophy.jpg) as torn strip (TornDivider top+bottom), scrim, parallax, principles list. Two-tone heading (skip text-tex).",
-      "TornDivider": "deterministic ragged SVG edge (fixed seed 4423, no hydration mismatch) that blends into --color-ink neighbor section.",
-      "Lokali": "7 alternating venue sections, each id=lokal-<slug>, data-reveal, ImgReveal image (monochrome->color hover), text-tex venue name.",
-      "Gallery": "monochrome->color-on-hover grid; ImgReveal; text-tex heading.",
-      "Contact": "Karadjordjeva 44, hours, socials, map link.",
-      "Footer": "giant 20/44 (accent slash), coordinates, hatch band, legal.",
-      "ImgReveal": "client wrapper for next/image; opacity+scale settle on load (.img-load/.img-in).",
-      "ScrollReveal": "client; IntersectionObserver toggles .is-in on [data-reveal]/[data-reveal-group].",
-      "icons": "inline SVG icons (Instagram, Facebook, ArrowUpRight, ArrowDown). NO emoji as icons.",
-      "Badge/Marquee/etc": "see components/ dir"
+  "site_structure": {
+    "routes": {
+      "/": "Hero → InteractiveHouse (#kuca, „Jedna zgrada, više scena.“, SVG fasada sa 7 hotspotova + red „Van fasade: Potpalublje · Bašta“) → About (#o-nama, dva WHP cta-panela: Filozofija + Pravila kuće) → Marquee žanrova → Lokali (#lokali, WHP News+updates lista, svaki članak id=lokal-<slug>) → Gallery (#galerija karusel, ViewAll → /galerija) → Contact (#kontakt, dugme „Pošalji upit“ → /kontakt) → Footer",
+      "/gore, /opservatorijum, /stajga": "Strane lokala preko šablona components/LokalStrana.tsx (WHP event strana: poster levo + detalji → karusel fotki + „Sve fotografije u galeriji“ → ritam traka → karusel „Ostali lokali“). Podaci u data/gore.ts, data/opservatorijum.ts, data/stajga.ts.",
+      "/galerija": "components/GalerijaMreza.tsx + data/galerija.ts. 80 fotki, filteri po lokalima sa brojačem (pamte se u ?lokal=<slug>), masonry kolone, lightbox (portal, ←/→/Esc, swipe, brojač). Dekor u naslovu = broj kadrova sa srpskom množinom.",
+      "/kontakt": "components/KontaktForma.tsx: čarobnjak u 5 koraka (Povod kao žute WHP info kartice → Detalji po povodu → Poruka (NIJE obavezna) → Kontakt (ime, e-mail obavezni; telefon opcion) → Pregled sa „Izmeni“). Polja imaju stalan obrub 2px i bg-panel (Pavle: bez toga se ne vide dok se ne klikne). Desno: telefon, adresa, radno vreme, mejl Opservatorijuma, mreže.",
+      "/o-nama": "data/onama.ts: klijentova istorija (prevedena), široka fotka + caption, hronologija (2009 / 15 godina / 2024 / Danas) pored table „20/44 klub ПОНТОН“, filozofija + 6 pravila (principi izvezeni iz About.tsx), karusel, kartice svih 9 lokala."
     },
-    "data": {
-      "data/site.ts": "nav, socials, coordinates, address, radnoVreme, genres (marquee), tagline.",
-      "data/lokali.ts": "7 venues: broj, slug, naziv, sprat, pozicija, opis (original brand-tone copy), slika, hotspot.points."
-    }
+    "menu": "Početna (/), O nama (/o-nama), Lokali (/#lokali) sa MANJIM podstavkama Opservatorijum, Studio Štajga, GORE Lounge (automatski iz lokala sa poljem `strana`), Galerija (/galerija), Kontakt (/kontakt). Pavle: ravna lista od 8 stavki je bila „nabudžena“; „Prostor“ izbačen iz menija. Žuto dugme „Prostor ↗“ u zaglavlju je ostalo (vodi na /#lokali). Footer čita isti site.nav + stranaLinkovi.",
+    "data_files": "data/site.ts (adresa, telefon, radnoVreme, mapaUrl, formaUrl, socials, nav, zanrovi), data/lokali.ts (9 lokala; `slika` i `hotspot` su opcioni; `strana` daje dugme i stavku menija; izvozi stranaLinkovi)"
   },
 
-  "lokali": [
-    {"broj":"01","slug":"main-klub","naziv":"Main klub","sprat":"Prizemlje","image":"/images/club-1.jpg (placeholder-ish, club shot)"},
-    {"broj":"02","slug":"bar-44","naziv":"Bar 44","sprat":"Prizemlje levo","image":"/images/lokal-bar-44.jpg (dedicated)"},
-    {"broj":"03","slug":"pizzeria","naziv":"Pizzeria","sprat":"Prizemlje desno","image":"/images/club-2.jpg (TEMP placeholder — needs real photo)"},
-    {"broj":"04","slug":"vukosava-bar","naziv":"Vukosava bar","sprat":"1. sprat","image":"/images/lokal-vukosava-bar.jpg (dedicated)"},
-    {"broj":"05","slug":"galerija-20-44","naziv":"Galerija 20/44","sprat":"1. sprat","image":"/images/lokal-galerija.jpg (dedicated)"},
-    {"broj":"06","slug":"studio-stajga","naziv":"Studio Stajga","sprat":"2. sprat","image":"/images/lokal-studio-stajga.jpg (dedicated, very dark CRT-TV art shot)"},
-    {"broj":"07","slug":"lounge-bar","naziv":"Gore Lounge","sprat":"2. sprat","image":"/images/club-4.jpg (TEMP placeholder — needs real photo)"}
-  ],
+  "lokali": {
+    "01 Main klub": "prizemlje, centar; opis = klijentov tekst (house, disco, techno, electro, breaks)",
+    "02 Bar 44": "prizemlje levo; opis NAŠ, 1 fotka",
+    "03 Pizzeria": "prizemlje desno; opis NAŠ, 1 fotka",
+    "04 Vukosava bar": "1. sprat levo; opis NAŠ; 26 fotki (04.12.2026) u public/images/vukosava/, slika lokala vuk-sala.jpg; NEMA stranu jer nema klijentov tekst",
+    "05 Institut Opservatorijum": "1. sprat centar, slug opservatorijum, strana /opservatorijum. Isti prostor koji je ranije zvan „Galerija 20/44“ (zaključeno poređenjem fotki 01.12.2026, čeka potvrdu). Tekst klijentov doslovno (greška „vakumu“ ostavljena namerno). Mejl: observatorium.association@gmail.com (dugme „Piši nam“). 10 fotki.",
+    "06 Studio Štajga": "2. sprat levo, strana /stajga. Tekst stigao na ćirilici, preslovljen na latinicu (sadržaj neizmenjen). 9 fotki, poster stj-bend-uzivo.",
+    "07 GORE Lounge": "2. sprat desno, slug lounge-bar, strana /gore. Klijentov tekst (22.11.2026), ne prepravljati. Znak GoreMark: „GORE“ + naopačko ćirilično „ГОРЕ“ (Г napravljeno od preslikanog L jer Archivo nema ćirilicu).",
+    "08 Potpalublje": "engl. „Subdeck“, klub u klubu, crvena svetla. Van fasade (bez hotspota). NEMA NIJEDNU FOTKU (prikazuje se veliki bledi broj 08).",
+    "09 Bašta": "engl. „Garden“, letnji prostor na otvorenom. Van fasade. Slika basta-koncert-3.jpg, 8 fotki u galeriji.",
+    "note": "Potpalublje i Bašta su na početku bili izbačeni jer se ne vide na crtežu fasade, a ne zato što ne postoje; vraćeni 01.12.2026 iz klijentovog engleskog teksta."
+  },
+
+  "content_facts_from_client": {
+    "history": "Osnovan 2009; 15 godina na splavu na Savi; 2024. preseljenje u Karađorđevu 44 (isti duh, poznata lica, muzički identitet). Danas prostor na više nivoa. „Jedna zgrada, više scena, jedan 20/44.“",
+    "phone": "+381 60 078 0700 (u site.telefon; na sajtu u Kontaktu, footeru i na /kontakt)",
+    "address": "Karađorđeva 44, Savamala, Beograd; koordinate 44.8168°N /// 20.4489°E",
+    "translation_policy": "Sajt je samo na srpskom (latinica). Engleski klijentovi tekstovi se prevode; ćirilica se preslovljava. Činjenice se ne dopisuju."
+  },
 
   "assets": {
-    "source_dir": "brand assets/ (originals). brand assets/inspo/ = ~80MB Warehouse Project screenshots (reference only; git-ignored, NOT pushed).",
-    "web_dir": "public/images/ (processed web copies).",
-    "logo": "public/images/logo.png (official 20/44 circular yellow/black split mark) + app/icon.png favicon.",
-    "house": "public/images/house.png (B&W architectural facade drawing for interactive hotspots).",
-    "hero": "public/images/hero.jpg (dark red club crowd/DJ).",
-    "philosophy": "public/images/philosophy.jpg (red disco-ball club, cropped to remove GEOMETRIA/ANUTA_PIX watermarks).",
-    "processing": "Use sharp to resize/crop new source images (~1200-1600px wide, mozjpeg q82) into public/images/, then wire in data/lokali.ts.",
-    "still_needed": "Real photos for Pizzeria (03) and Gore Lounge (07). Optional: hero loop VIDEO."
+    "rule": "Originali ostaju VAN repoa ili u brand assets/; u public/images idu umanjene verzije (najduža strana 2000px, JPG q80, EXIF transpose) – Python PIL.",
+    "folders": {
+      "20/slike/": "18 fotki sa Drive foldera „2044 fotke za sajt“ (TIFF do 37 MB): Bašta 8, Main klub 7, detalji kuće 3 → public/images/galerija/ (basta-*, klub-*, kuca-*)",
+      "20/vukosava bar slike/": "29 fotki Vukosava bara → 26 u public/images/vukosava/ (3 skoro duplikata izostavljena)",
+      "Claude Code/slikee/": "71 fotka Opservatorijuma, 12 iskorišćeno (originali u brand assets/opservatorijum/)",
+      "brand assets/gore|stajga|opservatorijum/": "originali fotki lokala"
+    },
+    "how_photos_arrive": "Pavle šalje snimak Drive foldera (deljen, privatan – gdown ne radi, Chrome ekstenzija često nije povezana) ili lepi fotke u čet. Iste fotke obično stavi lokalno: prvo traži folder u Claude Code/20/ (npr. „slike“, „vukosava bar slike“) ili u Downloads/ (fotke nalepljene u čet završe kao Downloads/1796…jpg; proveri po dimenzijama). Pravi contact sheet (PIL) da vidiš šta je šta."
   },
 
-  "key_decisions": [
-    "Yellow #FED11C accent overrides the brand profile's red — final, client decision.",
-    "Design direction = Warehouse Project, ADAPTED not copied. NEVER copy their code/assets/logo/text even 'with minor changes'. Reimplement techniques originally. Functional elements (grid, grain) can match visually via original CSS/SVG.",
-    "Stack = Next.js + Tailwind v4, no GSAP/jQuery.",
-    "Base color nudged from pure #000 to #0a0b0b for depth (so overlays read).",
-    "Grid cells = 3:5 portrait rectangles (90x150px), thin lines only (no intersection dots), matching WHP look.",
-    "Interactive house uses the B&W facade DRAWING; swap for a real facade photo later and refine hotspot coords.",
-    "7 lokali (Basta and Potpalublje were dropped by client).",
-    "Removed giant hero wordmark once official logo went into the badge (avoid double 20/44)."
+  "decisions_log": [
+    "23.11.2026: Nav, footer, početna i strane lokala po WHP-u; okrugle strelice/tačkice dozvoljene; serif i teget odbijeni.",
+    "01.12.2026: Galerija 20/44 → Institut Opservatorijum; strane /opservatorijum i /stajga; zajednički šablon LokalStrana.",
+    "01.12.2026: Potpalublje i Bašta vraćeni kao 08/09 van fasade; naslov kuće „Jedna zgrada, više scena.“; telefon dodat.",
+    "02.12.2026: /galerija sa filterima, /kontakt čarobnjak, /o-nama; nav linkovi na strane umesto sekcija.",
+    "02.12.2026: Meni – lokali kao podstavke ispod „Lokali“; „Početna“ umesto „Prostor“; polja forme vidljiva i pre klika; poruka nije obavezna.",
+    "02.12.2026: Pavle hoće da forma šalje na MEJL, ne SMS – čeka se mejl kluba.",
+    "04.12.2026: Vukosava fotke u galeriju i kao slika lokala."
   ],
 
-  "constraints": [
-    "IP: do not reproduce Warehouse Project's proprietary code/CSS/JS/assets/logo/copy; original reimplementation only. Their screenshots stay out of git.",
-    "Windows environment; use POSIX-friendly commands via Bash tool; sharp/puppeteer available.",
-    "Always npm run build after changes; verify visually with screenshots (WAT workflow requires 2+ comparison rounds).",
-    "Respect prefers-reduced-motion in all animations.",
-    "Keep brand tone; avoid forbidden words listed in brand.tone."
-  ],
-
-  "work_completed": [
-    "Full homepage: Nav+menu, Hero (logo badge, scramble coords, crop marks), Marquee, InteractiveHouse (7 hotspots), About/Filozofija (red torn-strip bg + parallax), Lokali (7 sections), Gallery, Contact, Footer.",
-    "Global fx overlays: 3:5 grid + dust + soft stains + grain (procedural), multi-speed parallax, reduced-motion safe.",
-    "Torn/ragged section dividers (deterministic).",
-    "Scroll-reveal (IntersectionObserver), nav off-top state, badge intro, textured titles (background-clip:text), lazy scale-settle images (ImgReveal).",
-    "Official logo integrated into hero badge + favicon.",
-    "Dedicated images wired for: Bar 44, Vukosava, Galerija 20/44, Studio Stajga.",
-    "Site-teardown skill run on Warehouse Project -> research/2026-07-05-thewarehouseproject-teardown.md (full blueprint: tech stack, design tokens, effects, build plan).",
-    "Installed 7 ui/ux skills into 20/44/.claude/skills/ (ui-ux-pro-max is primary)."
+  "open_items_waiting_on_client": [
+    {"item": "Mejl kluba za upite", "priority": 1, "then": "Napravi Google Apps Script backend (skill form-backend-setup, isti sistem kao Deko Pro/Pasha), upiši URL u site.formaUrl; dugme se samo vraća na „Pošalji“. Forma već šalje JSON (text/plain, no-cors) sa poljima povod, lokal, datum, brojLjudi, izvodjac, link, medij, poruka, ime, email, telefon, izvor. Do tada fallback = SMS na broj kluba."},
+    {"item": "Tekst o Vukosava baru", "priority": 2, "then": "Napravi /vukosava preko LokalStrana (fotke već postoje), dodaj `strana` u data/lokali.ts – meni i footer se sami ažuriraju."},
+    {"item": "Fotke Potpalublja", "priority": 3},
+    {"item": "RA link (Resident Advisor stranica kluba)", "priority": 4, "note": "site.socials RA trenutno vodi na generičko https://ra.co/clubs"},
+    {"item": "Tekstovi i dodatne fotke za Bar 44 i Pizzeriju", "priority": 5},
+    {"item": "Domen", "priority": 6},
+    {"item": "Potvrde", "list": ["radno vreme (pet 23–06, sub 23–08, ned–čet po programu) – nije jasno da li je od klijenta", "Opservatorijum = bivša Galerija 20/44", "imena Potpalublje/Bašta vs Subdeck/Garden", "raspored fotki: mural → Bašta; hodnik, neon „harmony of chaos“, tabla ПОНТОН → Detalji kuće", "stare fotke club-1..7: Karađorđeva ili splav?", "ispraviti „u vakumu“ → „u vakuumu“?"]}
   ],
 
   "next_priorities": [
-    "Real photos for Pizzeria (03) and Gore Lounge (07) -> process with sharp -> wire in data/lokali.ts.",
-    "Optional: hero loop video (user has it pending).",
-    "Optional: serif display font option (user deferred; currently Archivo grotesque).",
-    "Fine-tune overlay intensity / parallax speed if requested.",
-    "Future: separate per-lokal pages, event calendar/lineup, ticketing (out of current scope)."
-  ],
-
-  "important_context": [
-    "The AICONNECT GitHub repo (github.com/pavlegosicsales-cell/AICONNECT) ALREADY CONTAINS a different project (AIConnect agency site). Do NOT overwrite its main branch. 20/44 was pushed WITHOUT destroying AIConnect (confirm exact location with user — subfolder or branch).",
-    "Skills are WAT markdown SOPs (e.g., skills/site-teardown-skill.md.md, workflows/build_frontend_page.md). Read the relevant one before that kind of task.",
-    "Verify visually: start dev server, screenshot desktop(1440)+mobile(390), read PNGs, compare, iterate. Next.js dev shows an 'N' indicator bottom-left in screenshots — ignore it (dev only).",
-    "When editing text with background-clip:text (text-tex), avoid headings with colored child spans (breaks the two-tone).",
-    "There is a persistent memory file for this project at ~/.claude/.../memory/twenty-forty-four-site-project.md."
+    "Kad stigne mejl: Apps Script + formaUrl, pa proba slanja (upozori da proba stiže klijentu).",
+    "Kad stigne tekst Vukosave: strana /vukosava.",
+    "Svaku novu fotku/tekst ubaci odmah, proveri overflow.mjs na svim stranama i 4 širine, build, push na oba remota, proveri živu stranu."
   ]
 }
