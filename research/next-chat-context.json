@@ -73,7 +73,7 @@
   "lokali": {
     "01 Main klub": "prizemlje, centar; opis = klijentov tekst (house, disco, techno, electro, breaks)",
     "02 Bar 44": "prizemlje levo; opis NAŠ, 1 fotka",
-    "03 Pizzeria": "prizemlje desno; opis NAŠ, 1 fotka",
+    "03 Prkos bar": "prizemlje desno (ranije pogrešno Pizzeria, ispravljeno 10.12.2026); KLIJENTOV tekst, 33 fotke, strana /prkos (data/prkos.ts); logo ПRKOS čeka vektor",
     "04 Vukosava bar": "1. sprat levo; opis NAŠ; 26 fotki (04.12.2026) u public/images/vukosava/, slika lokala vuk-sala.jpg; NEMA stranu jer nema klijentov tekst",
     "05 Institut Opservatorijum": "1. sprat centar, slug opservatorijum, strana /opservatorijum. Isti prostor koji je ranije zvan „Galerija 20/44“ (zaključeno poređenjem fotki 01.12.2026, čeka potvrdu). Tekst klijentov doslovno (greška „vakumu“ ostavljena namerno). Mejl: observatorium.association@gmail.com (dugme „Piši nam“). 10 fotki.",
     "06 Studio Štajga": "2. sprat levo, strana /stajga. Tekst stigao na ćirilici, preslovljen na latinicu (sadržaj neizmenjen). 9 fotki, poster stj-bend-uzivo.",
@@ -132,7 +132,7 @@
       "note": "site.socials RA trenutno vodi na generičko https://ra.co/clubs"
     },
     {
-      "item": "Tekstovi i dodatne fotke za Bar 44 i Pizzeriju",
+      "item": "Tekst i dodatne fotke za Bar 44; vektorski logo Prkos bara",
       "priority": 5
     },
     {

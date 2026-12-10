@@ -52,14 +52,15 @@ export const lokali: Lokal[] = [
   },
   {
     broj: "03",
-    slug: "pizzeria",
-    naziv: "Pizzeria",
+    slug: "prkos-bar",
+    naziv: "Prkos bar",
     sprat: "Prizemlje",
     pozicija: "Desno",
-    kratko: "Kuhinja & predah",
+    kratko: "Kokteli, kuhinja, muzika",
     opis:
-      "Kada noć potraje, ovde se dolazi po pauzu. Topao ugao u prizemlju — parče, predah, pa nazad na podijum.",
-    slika: "/images/lokal-pizzeria.jpg",
+      "Spoj autorskih koktela, savremene srpske kuhinje i urbane muzičke kulture, bez suvišnih pravila i pretencioznosti.",
+    slika: "/images/prkos/prk-sala-sank.jpg",
+    strana: "/prkos",
     hotspot: { points: "745,598 1212,598 1212,946 745,946" },
   },
   {

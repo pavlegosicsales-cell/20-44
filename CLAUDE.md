@@ -25,15 +25,18 @@ Next.js 16 (App Router, TS) + Tailwind v4 + React 19; gsap, framer-motion, ogl.
 - `brand assets/` originali; `brand assets/inspo/` Warehouse/ronin screenshotovi (referenca)
 - `CONTEXT/` brand profil + `Design-System.md`; `workflows/build_frontend_page.md`
 
-**9 lokala:** Main klub, Bar 44, Pizzeria (prizemlje); Vukosava bar, Institut Opservatorijum (1. sprat);
+**9 lokala:** Main klub, Bar 44, Prkos bar (prizemlje desno; do 10.12.2026 na sajtu je tu pogrešno stajala „Pizzeria"); Vukosava bar, Institut Opservatorijum (1. sprat);
 Studio Štajga, GORE Lounge (2. sprat) su na fasadi kuće (hotspot). Potpalublje (08, engl. „Subdeck") i
 Bašta (09, „Garden") se ne vide na fasadi: nemaju `hotspot`, kuća ih prikazuje u redu „Van fasade" ispod liste.
 Vraćeni su 01.12.2026 iz klijentovog engleskog teksta (preveden); još nemaju fotke (`slika` je opciona,
 bez nje lista i kartice crtaju veliki bledi broj). Isti tekst: istorija u Filozofiji (2009, 15 godina na splavu,
 2024. Karađorđeva 44), naslov kuće „Jedna zgrada, više scena.", opis Main kluba. Telefon: +381 60 078 0700.
 Institut Opservatorijum je pravo ime prostora koji je na sajtu ranije bio „Galerija 20/44" (ista bela sala,
-potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, sve preko šablona
-`components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`).
+potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, `/prkos`, sve preko šablona
+`components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`, `data/prkos.ts`).
+**Prkos bar (10.12.2026):** klijentov tekst (3 rečenice, ne menjati), 33 fotke u `public/images/prkos/` (originali van repoa
+u `../prkos slike/`, 4 skoro-duplikata izbačena); `slike` = karusel strane, `vise` = samo galerija. Logo kluba je „ПRKOS"
+sa obrnutim „PRKOS" ispod (vidi se na majicama), na sajtu je za sad tekstualni naslov dok ne stigne vektor.
 Štajga tekst je stigao na ćirilici i preslovljen je na latinicu (sajt je na latinici). Štajga fotke (9) stigle 01.12.2026:
 originali u `brand assets/stajga/`, web u `public/images/stajga/`. Meni i footer sami dodaju sve lokale sa poljem `strana`.
 

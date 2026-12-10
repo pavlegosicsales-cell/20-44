@@ -41,5 +41,5 @@ Definisano u `app/globals.css` kroz `@theme` (Tailwind v4). Klase: `bg-ink`, `te
 ## Struktura strane (v1)
 Hero → Interaktivna kuća → O klubu/Filozofija → Lokali (7) → Galerija → Lokacija/Kontakt → Footer.
 
-Lokali (izvor: `data/lokali.ts`): Main klub, Bar 44, Pizzeria (prizemlje), Vukosava bar,
+Lokali (izvor: `data/lokali.ts`): Main klub, Bar 44, Prkos bar (prizemlje), Vukosava bar,
 Galerija 20/44 (1. sprat), Studio Štajga, Lounge bar (2. sprat).

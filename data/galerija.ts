@@ -12,6 +12,7 @@
 import { gore } from "@/data/gore";
 import { opservatorijum } from "@/data/opservatorijum";
 import { stajga } from "@/data/stajga";
+import { prkos } from "@/data/prkos";
 
 export type Fotka = { src: string; alt: string; w: number; h: number; lokal: string };
 
@@ -85,7 +86,6 @@ const vukosava: Fotka[] = [
 
 const ostali: Fotka[] = [
   { src: "/images/lokal-bar-44.jpg", alt: "Bar 44", w: 1600, h: 1065, lokal: "bar-44" },
-  { src: "/images/lokal-pizzeria.jpg", alt: "Pizzeria", w: 1024, h: 576, lokal: "pizzeria" },
 ];
 
 const izStrane = (slike: readonly { src: string; alt: string; w: number; h: number }[], lokal: string): Fotka[] =>
@@ -97,6 +97,7 @@ const grupe: Fotka[][] = [
   izStrane(gore.slike, "lounge-bar"),
   izStrane(opservatorijum.slike, "opservatorijum"),
   izStrane(stajga.slike, "studio-stajga"),
+  izStrane([{ src: prkos.poster.src, alt: prkos.poster.alt, w: 1333, h: 2000 }, ...prkos.slike, ...prkos.vise], "prkos-bar"),
   vukosava,
   kuca,
   ostali,
@@ -123,6 +124,6 @@ export const filteri: { kljuc: string; naziv: string }[] = [
   { kljuc: "studio-stajga", naziv: "Studio Štajga" },
   { kljuc: "vukosava-bar", naziv: "Vukosava bar" },
   { kljuc: "bar-44", naziv: "Bar 44" },
-  { kljuc: "pizzeria", naziv: "Pizzeria" },
+  { kljuc: "prkos-bar", naziv: "Prkos bar" },
   { kljuc: "kuca", naziv: "Detalji kuće" },
 ].filter((f) => fotke.some((x) => x.lokal === f.kljuc));
