@@ -13,28 +13,13 @@ import { gore } from "@/data/gore";
 import { opservatorijum } from "@/data/opservatorijum";
 import { stajga } from "@/data/stajga";
 import { prkos } from "@/data/prkos";
+import { klub } from "@/data/klub";
 import { vukosava } from "@/data/vukosava";
 
 export type Fotka = { src: string; alt: string; w: number; h: number; lokal: string };
 
 const G = "/images/galerija/";
 
-const klub: Fotka[] = [
-  { src: G + "klub-kugla-laseri.jpg", alt: "Disko kugla i crveni laseri iznad podijuma", w: 1336, h: 2000, lokal: "main-klub" },
-  { src: G + "klub-prvi-red.jpg", alt: "Prvi red ispred DJ pulta u crvenom svetlu", w: 2000, h: 1336, lokal: "main-klub" },
-  { src: G + "klub-ruka-plavo.jpg", alt: "Ruka u vazduhu pod plavim reflektorima", w: 2000, h: 1336, lokal: "main-klub" },
-  { src: G + "klub-svetla.jpg", alt: "Pun podijum, crveni zraci preko publike", w: 2000, h: 1336, lokal: "main-klub" },
-  { src: G + "klub-ruke-gore.jpg", alt: "Ruke gore na podijumu, crveno svetlo", w: 2000, h: 1336, lokal: "main-klub" },
-  { src: G + "klub-ruke-kugla.jpg", alt: "Publika ispod disko kugle i crvenih neonskih linija", w: 1336, h: 2000, lokal: "main-klub" },
-  { src: G + "klub-torbica.jpg", alt: "Detalj: torbica i tetovaža u crvenom svetlu", w: 1336, h: 2000, lokal: "main-klub" },
-  { src: "/images/club-1.jpg", alt: "Podijum pod plavim laserima i crvenim zavesama", w: 1836, h: 1072, lokal: "main-klub" },
-  { src: "/images/club-6.jpg", alt: "DJ-evi i publika ispred zida sa plakatima", w: 1170, h: 780, lokal: "main-klub" },
-  { src: "/images/club-2.jpg", alt: "Pogled odozgo na DJ pult i publiku", w: 1170, h: 1560, lokal: "main-klub" },
-  { src: "/images/club-7.jpg", alt: "DJ za pultom u pokretu, topla svetla", w: 1170, h: 782, lokal: "main-klub" },
-  { src: "/images/club-5.jpg", alt: "Portret DJ-a ispred betonskog zida", w: 1170, h: 1560, lokal: "main-klub" },
-  { src: "/images/club-4.jpg", alt: "DJ sa kačketom za pultom, tragovi svetla", w: 1170, h: 1560, lokal: "main-klub" },
-  { src: "/images/club-3.jpg", alt: "Publika i DJ u mraku", w: 1170, h: 1560, lokal: "main-klub" },
-];
 
 const basta: Fotka[] = [
   { src: G + "basta-koncert-3.jpg", alt: "Koncert u bašti odozgo, puna bašta i crvene LED linije na lozi", w: 2000, h: 2000, lokal: "basta" },
@@ -62,7 +47,7 @@ const izStrane = (slike: readonly { src: string; alt: string; w: number; h: numb
   slike.map((s) => ({ src: s.src, alt: s.alt, w: s.w, h: s.h, lokal }));
 
 const grupe: Fotka[][] = [
-  klub,
+  izStrane([klub.poster, ...klub.slike, ...klub.vise], "main-klub"),
   basta,
   izStrane(gore.slike, "lounge-bar"),
   izStrane(opservatorijum.slike, "opservatorijum"),

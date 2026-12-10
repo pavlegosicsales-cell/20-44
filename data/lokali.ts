@@ -36,6 +36,7 @@ export const lokali: Lokal[] = [
     opis:
       "Glavni podijum ostaje srce kluba. Lokalni rezidenti i strani gosti, program koji ide kroz house, disco, techno, electro, breaks i mnogo toga između.",
     slika: "/images/club-1.jpg",
+    strana: "/klub",
     hotspot: { points: "492,598 745,598 745,946 492,946" },
   },
   {

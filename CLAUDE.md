@@ -32,8 +32,12 @@ Vraćeni su 01.12.2026 iz klijentovog engleskog teksta (preveden); još nemaju f
 bez nje lista i kartice crtaju veliki bledi broj). Isti tekst: istorija u Filozofiji (2009, 15 godina na splavu,
 2024. Karađorđeva 44), naslov kuće „Jedna zgrada, više scena.", opis Main kluba. Telefon: +381 60 078 0700.
 Institut Opservatorijum je pravo ime prostora koji je na sajtu ranije bio „Galerija 20/44" (ista bela sala,
-potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, `/prkos`, `/vukosava`, sve preko šablona
-`components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`, `data/prkos.ts`, `data/vukosava.ts`).
+potvrđeno po fotkama 01.12.2026). Strane lokala: `/klub`, `/gore`, `/opservatorijum`, `/stajga`, `/prkos`, `/vukosava`, sve preko šablona
+`components/LokalStrana.tsx` (podaci u `data/klub.ts`, `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`, `data/prkos.ts`, `data/vukosava.ts`).
+**Main klub (10.12.2026):** strana `/klub` samo od klijentovog teksta (opis + istorija iz onama), bez radnog vremena
+(nepotvrđeno); klub-* fotke prve, club-1..7 posle (nije potvrđeno da li su sa splava).
+**Lokali na početnoj (10.12.2026, Pavle):** svaka slika od linije do linije, bez razmaka i bez preklapanja: članci bez
+margine, side slika ima visinu članka (ne kvadrat). Merenje: `.tmp/lokalimera.mjs` / `.tmp/lokalilive.mjs`.
 **Vukosava (10.12.2026):** puno ime „Vukosava najbolja drugarica" (u `lokali.ts` naziv „Vukosava", slug ostaje `vukosava-bar`).
 Klijentov tekst ceo (5 pasusa, ne menjati), sopstveni telefon +381 63 535860, radi utorak–nedelja 18–01, ponedeljak ne radi, 5 soba.
 Fotke su iz `data/galerija.ts` prebačene u `data/vukosava.ts` (`slike` karusel, `vise` samo galerija).
