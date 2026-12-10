@@ -36,7 +36,7 @@ export default function Lokali() {
                 key={l.slug}
                 id={`lokal-${l.slug}`}
                 data-reveal="whp"
-                className={`relative isolate mb-[30px] scroll-mt-24 ${side ? "min-h-[min(36vw,360px)] max-sm:min-h-0" : ""}`}
+                className={`relative isolate scroll-mt-24 ${side ? "min-h-[min(36vw,360px)] max-sm:min-h-0" : ""}`}
               >
                 <Crosshair className="absolute -left-2.5 -top-2.5 z-10" />
 
@@ -50,8 +50,10 @@ export default function Lokali() {
                   </span>
                 ) : side ? (
                   // Telefon (Pavle 09.12.2026: slike „loše kalibrisane“, prazno ispod male slike): slika ide
-                  // preko cele širine iznad teksta i gasi se nadole; od 640px WHP side-feature (kvadrat levo).
-                  <div className="relative -z-10 aspect-[16/10] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)] sm:absolute sm:left-0 sm:top-0 sm:aspect-square sm:w-[35.71%] sm:[mask-image:linear-gradient(to_left,transparent_0%,#000c_50%)] lg:w-[36.36%]">
+                  // preko cele širine iznad teksta i gasi se nadole; od 640px WHP side-feature levo.
+                  // Pavle 10.12.2026: svaka slika od linije do linije, bez razmaka i bez preklapanja, pa
+                  // slika ima visinu članka (ne kvadrat), a članci nemaju razmak između sebe.
+                  <div className="relative -z-10 aspect-[16/10] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)] sm:absolute sm:inset-y-0 sm:left-0 sm:aspect-auto sm:h-full sm:w-[35.71%] sm:[mask-image:linear-gradient(to_left,transparent_0%,#000c_50%)] lg:w-[36.36%]">
                     <div className="whp-zoom absolute inset-0">
                       <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 360px" className="object-cover" />
                     </div>
