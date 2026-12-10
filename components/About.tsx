@@ -33,16 +33,17 @@ function CtaPanel({
   tamni?: boolean;
 }) {
   return (
-    <div data-reveal="whp" className="relative pb-[60px] pt-[200px] md:pb-[120px] md:pt-[240px]">
+    <div className="relative pb-[60px] pt-[200px] md:pb-[120px] md:pt-[240px]">
       <div className="absolute inset-0 overflow-hidden">
         {/* opacity na omotaču: .img-load.img-in (van Tailwind sloja) bi pregazio opacity na slici */}
-        <div className={`whp-zoom absolute inset-0 ${tamni ? "opacity-[0.45]" : "opacity-60"}`}>
+        <div className={`absolute inset-0 ${tamni ? "opacity-[0.45]" : "opacity-60"}`}>
           <ImgReveal src={slika} alt={alt} fill sizes="100vw" className="object-cover" />
         </div>
         <div className="section-grain" aria-hidden="true" />
         <div aria-hidden="true" className={`rule-bar absolute bottom-[30px] top-[30px] w-[30px] ${tamni ? "left-0 -scale-x-100" : "right-0"}`} />
       </div>
       <div
+        data-reveal
         className={
           tamni
             ? "relative z-10 ml-auto w-[87.5%] border-t-4 border-accent bg-ink/90 px-5 py-[30px] text-bone shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-sm md:mr-[12.5%] md:w-[56.25%] md:px-[30px] md:py-10"
