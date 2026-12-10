@@ -66,13 +66,15 @@ export const lokali: Lokal[] = [
   {
     broj: "04",
     slug: "vukosava-bar",
-    naziv: "Vukosava bar",
+    // Puno ime „Vukosava najbolja drugarica" (klijentov tekst 10.12.2026); ranije radno ime „Vukosava bar".
+    naziv: "Vukosava",
     sprat: "1. sprat",
     pozicija: "Levo",
-    kratko: "Bar, sprat iznad",
+    kratko: "Najbolja drugarica",
     opis:
-      "Sprat iznad podijuma. Mirniji ton, isti duh — mesto gde se razgovor čuje, a muzika i dalje vodi.",
+      "Prijatna atmosfera je ono što čini ovaj bar pravim izborom za neplanirani večernji izlazak s prijateljima i za duge opuštene razgovore uz koktel.",
     slika: "/images/vukosava/vuk-sala.jpg",
+    strana: "/vukosava",
     hotspot: { points: "44,158 468,158 468,590 44,590" },
   },
   {

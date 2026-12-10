@@ -32,8 +32,11 @@ Vraćeni su 01.12.2026 iz klijentovog engleskog teksta (preveden); još nemaju f
 bez nje lista i kartice crtaju veliki bledi broj). Isti tekst: istorija u Filozofiji (2009, 15 godina na splavu,
 2024. Karađorđeva 44), naslov kuće „Jedna zgrada, više scena.", opis Main kluba. Telefon: +381 60 078 0700.
 Institut Opservatorijum je pravo ime prostora koji je na sajtu ranije bio „Galerija 20/44" (ista bela sala,
-potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, `/prkos`, sve preko šablona
-`components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`, `data/prkos.ts`).
+potvrđeno po fotkama 01.12.2026). Strane lokala: `/gore`, `/opservatorijum`, `/stajga`, `/prkos`, `/vukosava`, sve preko šablona
+`components/LokalStrana.tsx` (podaci u `data/gore.ts`, `data/opservatorijum.ts`, `data/stajga.ts`, `data/prkos.ts`, `data/vukosava.ts`).
+**Vukosava (10.12.2026):** puno ime „Vukosava najbolja drugarica" (u `lokali.ts` naziv „Vukosava", slug ostaje `vukosava-bar`).
+Klijentov tekst ceo (5 pasusa, ne menjati), sopstveni telefon +381 63 535860, radi utorak–nedelja 18–01, ponedeljak ne radi, 5 soba.
+Fotke su iz `data/galerija.ts` prebačene u `data/vukosava.ts` (`slike` karusel, `vise` samo galerija).
 **Prkos bar (10.12.2026):** klijentov tekst (3 rečenice, ne menjati), 33 fotke u `public/images/prkos/` (originali van repoa
 u `../prkos slike/`, 4 skoro-duplikata izbačena); `slike` = karusel strane, `vise` = samo galerija. Logo kluba je „ПRKOS"
 sa obrnutim „PRKOS" ispod (vidi se na majicama), na sajtu je za sad tekstualni naslov dok ne stigne vektor.
@@ -63,7 +66,7 @@ WHP kartice (svetle, `.tex-noise`, oznaka od ivice kartice), cross-line ispod na
   (z-200, iznad nava). Nove fotke sa Drive-a: originali van repoa u `../slike/` (TIFF do 37 MB), web u
   `public/images/galerija/` (basta-*, klub-*, kuca-*).
   Vukosava bar (04.12.2026): 26 fotki u `public/images/vukosava/` (originali van repoa u `../vukosava bar slike/`);
-  `vuk-sala.jpg` je slika lokala. Vukosava još nema svoju stranu ni klijentov tekst.
+  `vuk-sala.jpg` je slika lokala. Strana `/vukosava` od 10.12.2026.
 - `/kontakt`: `components/KontaktForma.tsx`, čarobnjak u 5 koraka (povod kao WHP žute info kartice → detalji po
   povodu → poruka → kontakt → pregled sa „Izmeni"). Šalje na `site.formaUrl` (Google Apps Script, još prazno);
   dok je prazno, poslednje dugme otvara SMS ka klubu. Mejl kluba još nemamo.

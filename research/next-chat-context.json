@@ -74,7 +74,7 @@
     "01 Main klub": "prizemlje, centar; opis = klijentov tekst (house, disco, techno, electro, breaks)",
     "02 Bar 44": "prizemlje levo; opis NAŠ, 1 fotka",
     "03 Prkos bar": "prizemlje desno (ranije pogrešno Pizzeria, ispravljeno 10.12.2026); KLIJENTOV tekst, 33 fotke, strana /prkos (data/prkos.ts); logo ПRKOS čeka vektor",
-    "04 Vukosava bar": "1. sprat levo; opis NAŠ; 26 fotki (04.12.2026) u public/images/vukosava/, slika lokala vuk-sala.jpg; NEMA stranu jer nema klijentov tekst",
+    "04 Vukosava (najbolja drugarica)": "1. sprat levo; KLIJENTOV tekst (10.12.2026), strana /vukosava (data/vukosava.ts), 27 fotki, telefon +381 63 535860, uto–ned 18–01, 5 soba; naziv u lokali.ts „Vukosava“, slug vukosava-bar",
     "05 Institut Opservatorijum": "1. sprat centar, slug opservatorijum, strana /opservatorijum. Isti prostor koji je ranije zvan „Galerija 20/44“ (zaključeno poređenjem fotki 01.12.2026, čeka potvrdu). Tekst klijentov doslovno (greška „vakumu“ ostavljena namerno). Mejl: observatorium.association@gmail.com (dugme „Piši nam“). 10 fotki.",
     "06 Studio Štajga": "2. sprat levo, strana /stajga. Tekst stigao na ćirilici, preslovljen na latinicu (sadržaj neizmenjen). 9 fotki, poster stj-bend-uzivo.",
     "07 GORE Lounge": "2. sprat desno, slug lounge-bar, strana /gore. Klijentov tekst (22.11.2026), ne prepravljati. Znak GoreMark: „GORE“ + naopačko ćirilično „ГОРЕ“ (Г napravljeno od preslikanog L jer Archivo nema ćirilicu).",
@@ -106,6 +106,7 @@
     "02.12.2026: Meni – lokali kao podstavke ispod „Lokali“; „Početna“ umesto „Prostor“; polja forme vidljiva i pre klika; poruka nije obavezna.",
     "02.12.2026: Pavle hoće da forma šalje na MEJL, ne SMS – čeka se mejl kluba.",
     "04.12.2026: Vukosava fotke u galeriju i kao slika lokala.",
+    "10.12.2026: Pizzeria → Prkos bar (strana /prkos, 33 fotke); Vukosava dobila klijentov tekst i stranu /vukosava. Posle pusha uvek proveri Vercel (build ume da padne na Google fontu → vercel redeploy).",
     "08.12.2026: Strelice karusela dole desno, WHP krug sa drškom (StrelicaKrug); bočne strelice izbačene.",
     "08.12.2026: „Lokali + spratovi\" → „Lokali\"; mapa u footeru; hronologija sa linijom na skrol; WHP ulaz (data-reveal=\"whp\", .whp-zoom) na početnoj.",
     "08.12.2026: /kontakt Najčešća pitanja (data/pitanja.ts), samo postojeće činjenice.",
@@ -116,11 +117,6 @@
       "item": "Mejl kluba za upite",
       "priority": 1,
       "then": "Napravi Google Apps Script backend (skill form-backend-setup, isti sistem kao Deko Pro/Pasha), upiši URL u site.formaUrl; dugme se samo vraća na „Pošalji“. Forma već šalje JSON (text/plain, no-cors) sa poljima povod, lokal, datum, brojLjudi, izvodjac, link, medij, poruka, ime, email, telefon, izvor. Do tada fallback = SMS na broj kluba."
-    },
-    {
-      "item": "Tekst o Vukosava baru",
-      "priority": 2,
-      "then": "Napravi /vukosava preko LokalStrana (fotke već postoje), dodaj `strana` u data/lokali.ts – meni i footer se sami ažuriraju."
     },
     {
       "item": "Fotke Potpalublja",
@@ -153,7 +149,6 @@
   ],
   "next_priorities": [
     "Kad stigne mejl: Apps Script + formaUrl, pa proba slanja (upozori da proba stiže klijentu).",
-    "Kad stigne tekst Vukosave: strana /vukosava.",
     "Svaku novu fotku/tekst ubaci odmah, proveri overflow.mjs na svim stranama i 4 širine, build, push na oba remota, proveri živu stranu."
   ]
 }
