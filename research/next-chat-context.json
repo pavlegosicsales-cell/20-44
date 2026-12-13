@@ -1,18 +1,19 @@
 {
-  "profile_version": "2026-12-08",
-  "brief_for_next_session": "Nastavljaš rad na živom sajtu za 20/44, kultni beogradski underground klub elektronske muzike (Karađorđeva 44, Savamala). Sajt je gotov i objavljen; sada se dopunjava sadržajem koji stiže od klijenta (fotke, tekstovi) i sitnim izmenama koje Pavle traži na osnovu snimaka ekrana. Pre bilo kakvog rada: pročitaj CLAUDE.md u repou i povuci najnovije (`git pull site main`). Ne redizajniraj ništa bez zahteva; prati postojeći WHP dizajn jezik i obrasce u kodu.",
+  "profile_version": "2026-12-13",
+  "brief_for_next_session": "Nastavljaš rad na živom sajtu za 20/44, kultni beogradski underground klub elektronske muzike (Karađorđeva 44, Savamala). Sajt je objavljen (https://20-44-phi.vercel.app) i dizajnerski je skoro 1:1 klon jezika thewarehouseproject.com (WHP) sa žutom #FED11C umesto lime. Rad se sastoji od: (1) Pavle pošalje snimak ekrana WHP elementa + „ovo isto / napravi ovako“ → izvučeš PRAVI CSS sa WHP-a (ne pogađaš) i napraviš isto kod nas, uključujući telefon po njihovim ≤600px pravilima; (2) ubacivanje klijentovih tekstova i fotki. Pre rada: pročitaj CLAUDE.md, `git pull site main`. Posle: build → commit → push na OBA remota → proveri da je Vercel ● Ready i da živa strana ima izmenu.",
   "user": {
     "name": "Pavle",
     "language": "Srpski, latinica. Odgovaraj na srpskom. Komentari u kodu su na srpskom.",
     "role": "Vodi izradu sajta za klijenta (20/44); prosleđuje tekstove i fotke od ljudi iz kluba. Osoba iz kluba sa kojom komunicira verovatno se zove Milivoje (nije potvrđeno).",
-    "style": "Kratke poruke, često samo snimak ekrana + par reči („ovo isto“, „slabo se vidi“, „nastavi“). Šalje nove poruke dok radiš; svaku obradi u istom potezu.",
+    "style": "Kratke, ponekad grube poruke („jesi li normalan“, „nisi uradio“), često samo snimak ekrana + par reči. Šalje nove poruke dok radiš; obradi ih u istom potezu. Kad kaže da nešto nije urađeno, prvo IZMERI na živom sajtu; ako je dobro, reci mu da osveži (Ctrl+Shift+R) jer mu je tab star.",
     "working_rules": [
-      "Ne pitaj da/ne. Kad je izmena proverena (typecheck + build prolaze, izmereno), commituj i pushuj bez pitanja. Pitaj samo za stvarne odluke koje ne možeš da zaključiš.",
-      "Opisi su za desktop; mobilnu adaptaciju radi sam, u istom potezu, bez javljanja.",
+      "Ne pitaj da/ne. Kad je izmena proverena (build prolazi, izmereno), commituj i pushuj bez pitanja („pushuj kad završiš“ je stalno pravilo).",
+      "Opisi su za desktop; mobilnu adaptaciju radiš sam u istom potezu. Od 13.12.2026: telefon = WHP mobilna pravila (@media max-width 600/800/900), „perfektno kao na inspou“.",
+      "Svaki WHP element: izvuci njegov CSS iz .tmp/whp/styles-2026-12.css alatom .tmp/whp/mq.py (python mq.py styles-2026-12.css \".klasa1,.klasa2\" all|mob) ili skini stranu curl-om; mere upiši u komentar komponente.",
+      "Posle svakog pusha proveri `vercel ls 20-44`; ako je ● Error (Google font fetch, archivo_*.module.css not found) → `vercel redeploy <url> --target production`. Pavle se naljutio kad push nije stigao na sajt.",
+      "Meri, ne pogađaj: headless snimci lažu za reveal animacije; pre snimka forsiraj .is-in na [data-reveal]/[data-reveal-group].",
       "Ne pitaj ono što možeš da pročitaš iz koda, foldera ili gita.",
-      "Strana „u stilu“ reference = prvo site-teardown reference (postojeći teardownovi su u research/), pa gradnja.",
-      "Meri, ne pogađaj: headless snimci umeju lažno da pokažu prazne reveal sekcije ili neučitane lazy slike. Proveri merenjem (getBoundingClientRect, img.complete, scrollWidth) pre nego što proglasiš bag.",
-      "Kad Pavle kaže „radi šta oćeš“ sa fotkama: sam rasporedi po lokalima, ubaci u galeriju, izaberi najbolje za lokal/početnu, pa javi raspored da može da ispravi."
+      "Klijentove tekstove ne prepravljaj; činjenice ne dopisuj."
     ]
   },
   "project": {
@@ -21,60 +22,65 @@
     "framework": "WAT (Workflows-Agents-Tools), vidi WAT.md u repou. .tmp/ je scratch (puppeteer test skripte).",
     "live_url": "https://20-44-phi.vercel.app",
     "domain": "Nema sopstvenog domena još.",
-    "stack": "Next.js 16.2 (App Router, Turbopack, TS), React 19, Tailwind v4 (@theme tokeni u app/globals.css), gsap, framer-motion, ogl. Sve strane su statične (○).",
+    "stack": "Next.js 16 (App Router, Turbopack, TS), React 19, Tailwind v4 (@theme tokeni u app/globals.css: ink #0a0b0b, panel, line, smoke, ash, bone, accent #FED11C), gsap, framer-motion, ogl. Sve strane statične.",
     "git": {
       "remote_site": "site = github pavlegosicsales-cell/20-44, grana main. VERCEL DEPLOYUJE ODAVDE.",
       "remote_archive": "origin = pavlegosicsales-cell/AICONNECT, grana twenty-forty-four (arhiva; fetch refspec sužen samo na tu granu). Drži oba remota na istom commitu.",
       "before_work": "git pull site main (Pavle radi sa desktopa i laptopa)",
-      "publish": "git push site HEAD:main && git push origin HEAD:twenty-forty-four",
+      "publish": "git push site HEAD:main && git push origin HEAD:twenty-forty-four; zatim git ls-remote site main da potvrdiš. Lokalne greške „geometric-repack / Could not read 0f4da2d…“ su bezopasne, push ipak prođe.",
       "local_branch": "desktop = twenty-forty-four, laptop = main",
       "warning": "Ne vezuj build i commit sa `;` – jednom je build pao (prolazna greška next/font), a commit/push je ipak otišao. Koristi && ili proveri build pa tek onda commituj.",
-      "commit_footer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+      "commit_footer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "last_commit": "4793747 (13.12.2026) /o-nama hero po WHP Apple Music strani",
+      "vercel": "Vercel tim ai-connect2, projekat 20-44; deploy iz site/main; Vercel CLI je ulogovan."
     },
     "dev": "npm run dev → http://localhost:3000. Novi uređaj: node tools/setup.mjs (VS Code ga pokreće sam preko .vscode/tasks.json).",
     "known_env_issues": [
       "Nativni SWC fajl node_modules/@next/swc-win32-x64-msvc/next-swc.win32-x64-msvc.node ume da nestane (verovatno Defender). Simptom: „Turbopack is not supported… only WASM bindings“. Popravka: raspakuj %LOCALAPPDATA%/next-swc/swc-win32-x64-msvc-16.2.10.tgz (tar sa POSIX putanjama) i kopiraj .node u taj folder; npm install ga NE vraća.",
       "Pokvaren Turbopack keš (.next/dev/cache SST missing) → obriši .next.",
-      "Build ponekad prolazno padne na „next/font/google queries have exactly one entry“; ponovi build."
+      "Build ponekad prolazno padne na „next/font/google queries have exactly one entry“; ponovi build.",
+      "Dev server pada kad se usred rada pusti `npm run build` (dele .next); posle builda ponovo `npm run dev`."
     ],
-    "testing": "Puppeteer skripte u .tmp/: overflow.mjs (prelivanje teksta i bočni skrol na 1440/1024/768/390 za sve strane, env PAGES), novestrane.mjs (galerija filteri + lightbox + ceo kontakt čarobnjak), poljashot.mjs, elshot.mjs, imgcheck.mjs, vukcheck.mjs. Pokretanje: CH=$(ls -d ~/.cache/puppeteer/chrome/*/chrome-win64/chrome.exe | tail -1) node .tmp/<skripta>.mjs"
+    "testing": "Puppeteer skripte u .tmp/ (gitignored). Pokretanje iz Git Bash-a: export MSYS_NO_PATHCONV=1 CH=\"C:/Program Files/Google/Chrome/Application/chrome.exe\"; zatim npr. PAGES=\"/,/galerija,/klub,/prkos,/vukosava,/gore,/opservatorijum,/stajga,/kontakt,/o-nama\" node .tmp/overflow.mjs (bočno prelivanje na 1440/1024/768/390; jedini očekivani nalaz je namerno šira strelica stack panela); URL=http://localhost:3000/ W=390 node .tmp/lokalimera.mjs (razmak između članaka Lokala i ivice slika, mora 0); .tmp/lokalilive.mjs (isto na živom sajtu); W=390 node .tmp/whpprovera.mjs (snimci hero, lokali, stack, galerija, galerija zalepljena, meni); .tmp/onamahero.mjs. Snimke spajaj PIL-om u jedan list pa ih pogledaj."
   },
   "brand_and_design": {
-    "inspiration": "thewarehouseproject.com (WHP), adaptirano. Teardownovi: research/2026-11-23-thewarehouseproject-podstrane-teardown.md (+ julski za početnu). Izvorni WHP HTML/CSS/JS u .tmp/whp/ (css.py izvlači pravila po regexu).",
+    "inspiration": "thewarehouseproject.com (WHP). Izvori lokalno u .tmp/whp/: styles-2026-12.css (ceo njihov CSS), home.html, calendar.html, apple-music-verification.html, information.html, events-*.html, css.py i mq.py (izvlačenje pravila po selektoru, sa @media). Teardownovi u research/. Ako .tmp nema (drugi uređaj): curl -A \"Mozilla/5.0\" https://thewarehouseproject.com/assets/css/styles.css.",
     "colors": "Akcenat žuta #FED11C (namerno umesto WHP lime i umesto crvene iz brand profila). ink #0a0b0b, panel #151717, line #262929, smoke #6b6b6b, ash #9a9a9a, bone #f2f2f2.",
     "fonts": "Archivo (300–900, latin + latin-ext) za sve display/tekst; Geist Mono za tehničke oznake ([ Oznaka ], brojevi, koordinate).",
-    "style": "„Sharp“: globalno border-radius:0 (u @layer base). IZUZETAK: strelice i tačkice karusela i krugovi društvenih mreža su okrugli kao na WHP-u.",
+    "style": "„Sharp“: globalno border-radius:0. IZUZECI (Pavle): strelice/tačkice karusela, krugovi mreža, i od 13.12. zaobljeni dugmići-pilule u galerijskoj filter traci i dugme „Instagram“ (WHP event-jump-nav / all-event-link).",
     "rejected": "Serif fontovi i WHP teget pozadina su odbijeni. Maglovite/kontinualne overlay teksture su ZABRANJENE (klijent: „fuj, odvratno“). Dozvoljeno: retke diskretne oznake (tačkice sa tvrdim pragom, SVG ogrebotine .fx-stain), grid, fini .tex-noise (alfa 0.22/-0.05).",
     "tone": "Kratke rečenice, fokus na muzici. Nikad „VIP“, „luksuz“, „najluđa žurka“.",
     "whp_vocabulary_in_code": [
-      "components/whp.tsx: SectionalTitle (jak/slab dva reda + cross-line), ViewAll (link sa linijom do ivice ekrana), Crosshair",
-      ".tag-bleed (žuta oznaka do ivice ekrana), .tex-noise, .text-tex (teksturisan naslov), .tick-ruler, .rule-bar, .dash-v, .hatch-bone/.hatch-ink, .poster-slide, .gal-in (ulazna animacija), sve u app/globals.css sa reduced-motion izuzecima",
-      "BgLetters: ogromna bleda slova u pozadini sa parallaxom (WHP bg-flood)",
-      "PageHero: WHP editorijal naslov (nadnaslov, teksturisan naslov, title-detail linija, bledi kurzivni dekor)",
-      "Carousel: WHP Slick bez Slicka (scroll-snap, okrugle strelice, tačkice, prevlačenje mišem, neaktivni slajdovi 45 %)",
-      "LokalKartica: WHP event kartica (svetla, zrno, žuta oznaka)"
+      "components/whp.tsx: SectionalTitle, ViewAll, Crosshair, StrelicaKrug, RuledBreak({levo}) (traka sa crticama .ruled-break od 12.5 % do ivice)",
+      "components/StackLinkovi.tsx: WHP calendar stack-link paneli (75 %/telefon 87.5 %, 2:1/1.5:1, naizmenično levo/desno, duga » strelica 112.5 %, fotka 0.6 sa maskom)",
+      "components/SkrolLink.tsx: glatki skrol do #id (poštuje reduced motion)",
+      "components/PageHero.tsx: editorijal naslov; prop `slika` = WHP calendar hero (siva fotka 0.3 koja se gasi naviše, sans nadnaslov)",
+      "BgLetters (bg-flood slova sa parallaxom), Carousel (WHP slick bez slicka), LokalKartica, LokalStrana (šablon strane lokala)",
+      "globals.css: .tag-bleed, .tex-noise, .text-tex, .ruled-break, .dash-v, .hatch-bone/.hatch-ink, .menu-hatch, data-reveal=\"whp\", .whp-zoom, .gal-in"
     ],
     "css_gotchas": [
       "Neslojevit CSS u globals.css gazi Tailwind utilities: .img-load.img-in {opacity:1} gazi opacity klase na slici → opacity stavljaj na omotač.",
-      "Sve što mora iznad nava (z-50) a nalazi se u z-10 sekciji ide kroz createPortal u body (lightbox galerije je z-200). Najviši globalni sloj je z-60, meni z-70/80."
-    ]
+      "Sve što mora iznad nava (z-50) a nalazi se u z-10 sekciji ide kroz createPortal u body (lightbox galerije je z-200). Najviši globalni sloj je z-60, meni z-70/80.",
+      "ImgReveal dodaje .img-load/.img-in koje postavljaju opacity → providnost slike (npr. 0.4) stavljaj na omotač, ne na sliku."
+    ],
+    "buttons": "WHP bordered-link: border-2, px-[15px] py-3 text-[0.8rem] na telefonu, md:px-5 md:py-[15px] md:text-base, font-extrabold uppercase, bez strelice. Beli (bone) u sadržaju, žuti (accent) u headeru („Prostor“)."
   },
   "site_structure": {
     "routes": {
-      "/": "Hero → InteractiveHouse (#kuca, „Jedna zgrada, više scena.“, SVG fasada sa 7 hotspotova + red „Van fasade: Potpalublje · Bašta“) → About (#o-nama, dva WHP cta-panela: Filozofija + Pravila kuće) → Marquee žanrova → Lokali (#lokali, WHP News+updates lista, svaki članak id=lokal-<slug>) → Gallery (#galerija karusel, ViewAll → /galerija) → Contact (#kontakt, dugme „Pošalji upit“ → /kontakt) → Footer",
-      "/gore, /opservatorijum, /stajga": "Strane lokala preko šablona components/LokalStrana.tsx (WHP event strana: poster levo + detalji → karusel fotki + „Sve fotografije u galeriji“ → ritam traka → karusel „Ostali lokali“). Podaci u data/gore.ts, data/opservatorijum.ts, data/stajga.ts.",
-      "/galerija": "components/GalerijaMreza.tsx + data/galerija.ts. 80 fotki, filteri po lokalima sa brojačem (pamte se u ?lokal=<slug>), masonry kolone, lightbox (portal, ←/→/Esc, swipe, brojač). Dekor u naslovu = broj kadrova sa srpskom množinom.",
-      "/kontakt": "components/KontaktForma.tsx: čarobnjak u 5 koraka (Povod kao žute WHP info kartice → Detalji po povodu → Poruka (NIJE obavezna) → Kontakt (ime, e-mail obavezni; telefon opcion) → Pregled sa „Izmeni“). Polja imaju stalan obrub 2px i bg-panel (Pavle: bez toga se ne vide dok se ne klikne). Desno: telefon, adresa, radno vreme, mejl Opservatorijuma, mreže.",
-      "/o-nama": "data/onama.ts: klijentova istorija (prevedena), široka fotka + caption, hronologija (2009 / 15 godina / 2024 / Danas) pored table „20/44 klub ПОНТОН“, filozofija + 6 pravila (principi izvezeni iz About.tsx), karusel, kartice svih 9 lokala."
+      "/": "Hero (Badge pečat, beli bordered-link „Uđi u prostor“ → #kuca, uspravne koordinate 44.8168°N /// 20.4489°E sa isprekidanom linijom dole levo, i na telefonu left 10) → InteractiveHouse (#kuca) → About/Filozofija (stari ulaz, Pavle tražio da se vrati) → Marquee → Lokali (#lokali, WHP News+updates „Lokali + / scene“) → RuledBreak → Gallery karusel → RuledBreak levo → StackLinkovi (Galerija → /galerija; Rezervacije i upiti → /kontakt) → Contact → Footer",
+      "/klub, /prkos, /vukosava, /gore, /opservatorijum, /stajga": "strane lokala preko components/LokalStrana.tsx; podaci data/klub.ts, prkos.ts, vukosava.ts, gore.ts, opservatorijum.ts, stajga.ts (poster, slike = karusel, vise = samo galerija, pasusi, oznake, ritam)",
+      "/galerija": "PageHero sa slikom klub-svetla (WHP calendar hero), nadnaslov „Fotografija umesto reklame“, žuta pilula „Instagram →“; GalerijaMreza: filter traka = WHP event-jump-nav (sticky ispod nava, kosa šrafura, posvetli kad se zalepi, krug „na vrh“, zaobljeni tamni dugmići, aktivan žut), filteri u ?lokal=<slug>, masonry, lightbox kroz portal z-200. data/galerija.ts gradi grupe iz data/<lokal>.ts preko izStrane().",
+      "/kontakt": "KontaktForma čarobnjak u 5 koraka (šalje na site.formaUrl, još prazno → fallback SMS) + CestaPitanja (data/pitanja.ts).",
+      "/o-nama": "Hero = WHP /apple-music-verification/ (13.12.2026): fotka klub-ruka-plavo preko cele širine na 0.4 koja se gasi nadole, kolona ml 12.5 % (desktop i mr 12.5 %), min 70vh, padding 120/30 (telefon 120/20), teksturisan naslov „Od splava do Savamale“ sa kvadratom i tačkastom linijom gore levo, bold pasusi (uvod + pasusi[0]), link „Upoznaj 9 prostora pod jednim krovom“ → #prostori, završna rečenica, dugme „Hronologija kluba“ → #hronologija-blok. Zatim ostatak teksta + žanrovi, hronologija, filozofija, karusel, kartice lokala (#prostori)."
     },
-    "menu": "Početna (/), O nama (/o-nama), Lokali (/#lokali) sa MANJIM podstavkama Opservatorijum, Studio Štajga, GORE Lounge (automatski iz lokala sa poljem `strana`), Galerija (/galerija), Kontakt (/kontakt). Pavle: ravna lista od 8 stavki je bila „nabudžena“; „Prostor“ izbačen iz menija. Žuto dugme „Prostor ↗“ u zaglavlju je ostalo (vodi na /#lokali). Footer čita isti site.nav + stranaLinkovi.",
-    "data_files": "data/site.ts (adresa, telefon, radnoVreme, mapaUrl, formaUrl, socials, nav, zanrovi), data/lokali.ts (9 lokala; `slika` i `hotspot` su opcioni; `strana` daje dugme i stavku menija; izvozi stranaLinkovi)"
+    "data_files": "data/site.ts (adresa, telefon, radnoVreme, mapaUrl, formaUrl, socials, nav, zanrovi), data/lokali.ts (9 lokala; `slika` i `hotspot` su opcioni; `strana` daje dugme i stavku menija; izvozi stranaLinkovi)",
+    "nav": "WHP header: bar 90px (telefon 70), logo 65px (telefon 45) apsolutno levo, žuti bordered-link „Prostor“, „Meni“ + tačkice 60×60; na skrol tamna pozadina 0.95. Meni: žuti panel zdesna širine 500px (telefon calc(100%-75px)), padding 40 (telefon 30), isprekidana linija u visini dna nava sa nišanom i vertikalom ispod „Zatvori ×“ (telefon top 70, left 18, right 30), bleda „20 44“ slova; header je z-80 dok je meni otvoren. Stavke: Početna, O nama, Lokali (+ podstavke svih strana lokala), Galerija, Kontakt."
   },
   "lokali": {
-    "01 Main klub": "prizemlje, centar; opis = klijentov tekst (house, disco, techno, electro, breaks)",
+    "01 Main klub": "prizemlje centar; klijentov tekst; strana /klub (data/klub.ts, 10.12.2026), bez radnog vremena (nepotvrđeno)",
     "02 Bar 44": "prizemlje levo; opis NAŠ, 1 fotka",
     "03 Prkos bar": "prizemlje desno (ranije pogrešno Pizzeria, ispravljeno 10.12.2026); KLIJENTOV tekst, 33 fotke, strana /prkos (data/prkos.ts); logo ПRKOS čeka vektor",
-    "04 Vukosava (najbolja drugarica)": "1. sprat levo; KLIJENTOV tekst (10.12.2026), strana /vukosava (data/vukosava.ts), 27 fotki, telefon +381 63 535860, uto–ned 18–01, 5 soba; naziv u lokali.ts „Vukosava“, slug vukosava-bar",
+    "04 Vukosava (najbolja drugarica)": "1. sprat levo; KLIJENTOV tekst (10.12.2026), strana /vukosava (data/vukosava.ts), 27 fotki, telefon +381 63 535860, uto–ned 18–01, 5 soba; naziv u lokali.ts „Vukosava“, slug vukosava-bar; fotke u public/images/vukosava/",
     "05 Institut Opservatorijum": "1. sprat centar, slug opservatorijum, strana /opservatorijum. Isti prostor koji je ranije zvan „Galerija 20/44“ (zaključeno poređenjem fotki 01.12.2026, čeka potvrdu). Tekst klijentov doslovno (greška „vakumu“ ostavljena namerno). Mejl: observatorium.association@gmail.com (dugme „Piši nam“). 10 fotki.",
     "06 Studio Štajga": "2. sprat levo, strana /stajga. Tekst stigao na ćirilici, preslovljen na latinicu (sadržaj neizmenjen). 9 fotki, poster stj-bend-uzivo.",
     "07 GORE Lounge": "2. sprat desno, slug lounge-bar, strana /gore. Klijentov tekst (22.11.2026), ne prepravljati. Znak GoreMark: „GORE“ + naopačko ćirilično „ГОРЕ“ (Г napravljeno od preslikanog L jer Archivo nema ćirilicu).",
@@ -94,7 +100,8 @@
       "20/slike/": "18 fotki sa Drive foldera „2044 fotke za sajt“ (TIFF do 37 MB): Bašta 8, Main klub 7, detalji kuće 3 → public/images/galerija/ (basta-*, klub-*, kuca-*)",
       "20/vukosava bar slike/": "29 fotki Vukosava bara → 26 u public/images/vukosava/ (3 skoro duplikata izostavljena)",
       "Claude Code/slikee/": "71 fotka Opservatorijuma, 12 iskorišćeno (originali u brand assets/opservatorijum/)",
-      "brand assets/gore|stajga|opservatorijum/": "originali fotki lokala"
+      "brand assets/gore|stajga|opservatorijum/": "originali fotki lokala",
+      "20/prkos slike/": "originali Prkos bara (PERO*.jpg) → 33 u public/images/prkos/ (prk-*.jpg)"
     },
     "how_photos_arrive": "Pavle šalje snimak Drive foldera (deljen, privatan – gdown ne radi, Chrome ekstenzija često nije povezana) ili lepi fotke u čet. Iste fotke obično stavi lokalno: prvo traži folder u Claude Code/20/ (npr. „slike“, „vukosava bar slike“) ili u Downloads/ (fotke nalepljene u čet završe kao Downloads/1796…jpg; proveri po dimenzijama). Pravi contact sheet (PIL) da vidiš šta je šta."
   },
@@ -110,7 +117,12 @@
     "08.12.2026: Strelice karusela dole desno, WHP krug sa drškom (StrelicaKrug); bočne strelice izbačene.",
     "08.12.2026: „Lokali + spratovi\" → „Lokali\"; mapa u footeru; hronologija sa linijom na skrol; WHP ulaz (data-reveal=\"whp\", .whp-zoom) na početnoj.",
     "08.12.2026: /kontakt Najčešća pitanja (data/pitanja.ts), samo postojeće činjenice.",
-    "08.12.2026: WHP pozadinska fotka (silueta, teget) NIJE preuzeta: tuđe autorsko delo + teget je ranije odbijen."
+    "08.12.2026: WHP pozadinska fotka (silueta, teget) NIJE preuzeta: tuđe autorsko delo + teget je ranije odbijen.",
+    "10.12.2026: Filozofija vraćena na stari ulaz (bez WHP klizanja/zuma) – Pavle.",
+    "10.12.2026: /klub (Main klub) strana napravljena.",
+    "13.12.2026: WHP drugi talas – nav/header, hero dugme + uspravne koordinate, Lokali „Lokali + scene“, RuledBreak, StackLinkovi, galerija hero + event-jump-nav, gornji detalji menija (commit e98ea14).",
+    "13.12.2026: Telefon po WHP ≤600 pravilima; Lokali na telefonu prešli sa slike preko cele širine na sliku sa strane (zamenilo odluku od 09.12.; vrati ako Pavle kaže) (f1ccdd4).",
+    "13.12.2026: /o-nama hero po WHP Apple Music strani (4793747). WHP-ove fotke se nikad ne kopiraju, samo raspored/mere; naše fotke."
   ],
   "open_items_waiting_on_client": [
     {
@@ -145,10 +157,18 @@
         "stare fotke club-1..7: Karađorđeva ili splav?",
         "ispraviti „u vakumu“ → „u vakuumu“?"
       ]
+    },
+    {
+      "item": "Dozvola da se Archivo i Geist Mono skinu i hostuju lokalno (next/font/local) da Vercel build ne pada na Google fontu",
+      "priority": 2,
+      "note": "Pitano, bez odgovora; preuzimanje fajlova traži izričitu dozvolu."
     }
   ],
   "next_priorities": [
-    "Kad stigne mejl: Apps Script + formaUrl, pa proba slanja (upozori da proba stiže klijentu).",
-    "Svaku novu fotku/tekst ubaci odmah, proveri overflow.mjs na svim stranama i 4 širine, build, push na oba remota, proveri živu stranu."
-  ]
+    "Čekaj Pavlov sledeći snimak WHP elementa; uradi ga 1:1 po izvučenom CSS-u, desktop + telefon, push, proveri Vercel.",
+    "Kad stigne mejl kluba: Apps Script (skill form-backend-setup) + site.formaUrl, proba (upozori da stiže klijentu).",
+    "Nove fotke/tekstovi: ubaci, overflow.mjs na svim stranama, build, push na oba remota, proveri živu stranu.",
+    "Ako Vercel nastavi da pada na fontu: predloži lokalne fontove (traži dozvolu za preuzimanje)."
+  ],
+  "lokali_section_rules": "Lokali na početnoj: Pavle 10.12. — svaka slika od linije do linije, BEZ razmaka i BEZ preklapanja (članci bez margine, slika visine članka). Desktop: side-feature 2.75:1, slika 36.36 % (≤1024: 35.71 %), tekst od 27.27 %+30. Telefon (od 13.12., WHP): slika 42.85 % sa strane, 2.15:1, tekst od 28.57 %+20, lista uvučena 12.5 %. Lokali bez fotke (Potpalublje) = text-only. Dugme „Uđi u {naziv}“ za lokale sa stranom. Proveri lokalimera.mjs posle svake izmene."
 }
