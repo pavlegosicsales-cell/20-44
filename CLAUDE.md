@@ -119,6 +119,8 @@ od činjenica koje već postoje; starosna granica, ulaz i slično čekaju klub.
 - Telefon po WHP ≤600 pravilima (Pavle 13.12.: „kao na inspou"): Lokali ostaju side-feature (slika 42.85 %, 2.15:1,
   tekst od 28.57 %+20, i dalje bez razmaka), koordinate u heroju vidljive na left 10, linija+nišan menija na
   top 70 / levo 18 / desno 30, meni padding 30, stack paneli do ivice ekrana (87.5 %), RuledBreak padding 10.
+- /o-nama hero = WHP /apple-music-verification/ (fotka klub-ruka-plavo na 0.4 koja se gasi nadole, kolona 12.5 %,
+  min 70vh, kvadrat sa tačkastom linijom uz naslov, bold pasusi, beli bordered-link ka hronologiji). PageHero tu više nema.
 
 ## Brend i dizajn
 

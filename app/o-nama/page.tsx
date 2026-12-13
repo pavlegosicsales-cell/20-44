@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import BgLetters from "@/components/BgLetters";
-import PageHero from "@/components/PageHero";
 import ImgReveal from "@/components/ImgReveal";
 import Carousel from "@/components/Carousel";
 import Hronologija from "@/components/Hronologija";
@@ -58,35 +57,69 @@ export default function ONamaPage() {
           ))}
         </BgLetters>
 
-        <PageHero prefix="O nama" naslov={<>Od splava<br />do Savamale</>} dekor="Od 2009." />
-
-        {/* Široka fotka + WHP .caption */}
-        <figure className="relative z-10 mx-auto max-w-[1600px]">
-          <div className="relative aspect-[16/9] overflow-hidden max-sm:aspect-[4/3]">
+        {/* Hero po WHP /apple-music-verification/ (Pavle 13.12.2026, CSS izvučen):
+            .apple-music-background: fotka preko cele širine, min 70vh, opacity 0.4, maska koja je gasi nadole;
+            .copop-apple-music-panel: kolona od 12.5 % (telefon samo levo 12.5 %), padding 120/30 (telefon 120/20),
+            min 70vh, sadržaj vertikalno centriran; naslov .hero-text-title 3.8em teksturisan, kvadrat sa
+            tačkastom linijom gore levo (left -30, top -20); pasusi bold, status 1.1em, beli bordered-link. */}
+        <section className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-full min-h-[70vh] opacity-40 [mask-image:linear-gradient(to_top,transparent_0%,#000_100%)]"
+          >
             <ImgReveal
-              src="/images/galerija/klub-svetla.jpg"
-              alt="Pun podijum Main kluba, crveni zraci preko publike"
+              src="/images/galerija/klub-ruka-plavo.jpg"
+              alt=""
               fill
               priority
-              sizes="(max-width: 1600px) 100vw, 1600px"
+              sizes="100vw"
               className="object-cover"
             />
           </div>
-          <figcaption className="inline-block bg-panel/80 px-5 py-2.5 text-sm text-bone md:px-[30px]">
-            Main klub, Karađorđeva 44
-          </figcaption>
-        </figure>
+          <div className="relative z-[2] mx-auto max-w-[1600px] pt-5 sm:pt-[30px]">
+            <div className="ml-[12.5%] sm:mr-[12.5%]">
+              <div className="flex min-h-[70vh] w-full flex-col justify-center px-5 py-[120px] sm:px-[30px]">
+                <h1 className="relative mb-5">
+                  <span aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-[47px] w-[100px] sm:-left-[30px]">
+                    <span className="absolute left-0 top-0 h-2 w-2 bg-bone/80" />
+                    <span className="absolute left-2 right-0 top-[3px] h-px [background-image:repeating-linear-gradient(to_right,rgba(233,240,240,0.7)_0_4px,transparent_4px_9px)]" />
+                    <span className="absolute bottom-0 left-[3px] top-2 w-px [background-image:repeating-linear-gradient(to_bottom,rgba(233,240,240,0.7)_0_4px,transparent_4px_9px)]" />
+                  </span>
+                  <span className="sr-only">O nama: </span>
+                  <span
+                    className="text-tex block py-2.5 font-black uppercase leading-none tracking-tight sm:py-5"
+                    style={{ fontSize: "clamp(2.6rem, 4.75vw, 3.8rem)" }}
+                  >
+                    Od splava do Savamale
+                  </span>
+                </h1>
+                <div className="max-w-[1000px] space-y-2.5 text-[0.95rem] font-bold leading-[1.35] text-bone sm:space-y-5 sm:text-[1.1rem]">
+                  <p className="text-pretty">{onama.uvod}</p>
+                  <p className="text-pretty">{onama.pasusi[0]}</p>
+                  <p>
+                    Upoznaj <a href="#prostori" className="underline decoration-bone/80 decoration-dotted decoration-1 underline-offset-[0.3em] opacity-90 transition-colors duration-300 hover:text-accent hover:decoration-accent hover:opacity-100">{lokali.length} prostora pod jednim krovom</a>
+                  </p>
+                </div>
+                <p className="mb-5 mt-5 max-w-[1000px] text-[0.9rem] font-bold sm:mb-[30px] sm:text-[1.1rem]">{onama.zavrsna}</p>
+                <div>
+                  <a
+                    href="#hronologija-blok"
+                    className="inline-block border-2 border-bone px-[15px] py-3 text-[0.8rem] font-extrabold uppercase leading-none text-bone transition-colors duration-300 hover:bg-bone hover:text-ink md:px-5 md:py-[15px] md:text-base"
+                  >
+                    Hronologija kluba
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        {/* Tekst u centralnoj koloni (WHP .centre-col-wide: 12.5 % sa strane, telefon 20px) */}
-        <section className="relative z-10 mx-5 py-20 md:mx-[12.5%] md:py-28">
-          <p data-reveal className="text-tex max-w-4xl font-black uppercase leading-[1.05] tracking-tight" style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.6rem)" }}>
-            {onama.uvod}
-          </p>
-          <div data-reveal-group className="mt-10 max-w-2xl space-y-6 text-[1rem] font-medium leading-[1.6] text-bone/90 md:ml-[25%]">
-            {onama.pasusi.map((p) => (
+        {/* Ostatak klijentovog teksta (WHP .centre-col-wide: 12.5 % sa strane, telefon 20px) */}
+        <section className="relative z-10 mx-5 pb-20 md:mx-[12.5%] md:pb-28">
+          <div data-reveal-group className="max-w-2xl space-y-6 text-[1rem] font-medium leading-[1.6] text-bone/90 md:ml-[25%]">
+            {onama.pasusi.slice(1).map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <p className="font-black uppercase text-accent">{onama.zavrsna}</p>
           </div>
           <ul className="mt-10 flex flex-wrap gap-2 md:ml-[25%]">
             {onama.zanrovi.map((z) => (
@@ -98,7 +131,7 @@ export default function ONamaPage() {
         </section>
 
         {/* Hronologija: fotka uz levu ivicu, podaci desno (raspored WHP event panela) */}
-        <section className="relative z-10 mx-auto max-w-[1600px] border-t border-line" aria-labelledby="hronologija">
+        <section id="hronologija-blok" className="relative z-10 mx-auto max-w-[1600px] scroll-mt-24 border-t border-line" aria-labelledby="hronologija">
           <div className="flex flex-col lg:flex-row lg:items-stretch">
             <figure className="relative aspect-[3/4] w-full overflow-hidden sm:aspect-square lg:aspect-auto lg:min-h-[640px] lg:w-1/2">
               <ImgReveal
@@ -192,7 +225,7 @@ export default function ONamaPage() {
         </section>
 
         {/* Svi lokali */}
-        <section className="relative z-10 border-t border-line px-5 py-20 md:px-8 md:py-28">
+        <section id="prostori" className="relative z-10 scroll-mt-24 border-t border-line px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <div data-reveal className="mb-10">
               <SectionalTitle jak={`${lokali.length} prostora`} slab="pod jednim krovom" />
