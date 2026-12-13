@@ -119,6 +119,10 @@ od činjenica koje već postoje; starosna granica, ulaz i slično čekaju klub.
 - Telefon po WHP ≤600 pravilima (Pavle 13.12.: „kao na inspou"): Lokali ostaju side-feature (slika 42.85 %, 2.15:1,
   tekst od 28.57 %+20, i dalje bez razmaka), koordinate u heroju vidljive na left 10, linija+nišan menija na
   top 70 / levo 18 / desno 30, meni padding 30, stack paneli do ivice ekrana (87.5 %), RuledBreak padding 10.
+- Hero početne = WHP početni hero 1:1 (13.12.2026, Pavle: „sličnije ovome“): crno-bela fotka na 0.6 sa maskom koja
+  gasi dno, traka ispod nava (`.message-slider-wrap`, link „Rezervacije i upiti“ → /kontakt), `components/Amblem.tsx` =
+  WHP #Main-Emblem geometrija (prstenovi, stubići, tekst ukrug, „MMIX — MMXXVI“, naš logo u centru) + njihov gsap ulaz
+  (3.5 s), dugme ulazi poslednje. Badge.tsx (rotirajući pečat) izbačen; koordinate 40px od dna (telefon 60).
 - /o-nama hero = WHP /apple-music-verification/ (fotka klub-ruka-plavo na 0.4 koja se gasi nadole, kolona 12.5 %,
   min 70vh, kvadrat sa tačkastom linijom uz naslov, bold pasusi, beli bordered-link ka hronologiji). PageHero tu više nema.
 

@@ -122,7 +122,8 @@
     "10.12.2026: /klub (Main klub) strana napravljena.",
     "13.12.2026: WHP drugi talas – nav/header, hero dugme + uspravne koordinate, Lokali „Lokali + scene“, RuledBreak, StackLinkovi, galerija hero + event-jump-nav, gornji detalji menija (commit e98ea14).",
     "13.12.2026: Telefon po WHP ≤600 pravilima; Lokali na telefonu prešli sa slike preko cele širine na sliku sa strane (zamenilo odluku od 09.12.; vrati ako Pavle kaže) (f1ccdd4).",
-    "13.12.2026: /o-nama hero po WHP Apple Music strani (4793747). WHP-ove fotke se nikad ne kopiraju, samo raspored/mere; naše fotke."
+    "13.12.2026: /o-nama hero po WHP Apple Music strani (4793747). WHP-ove fotke se nikad ne kopiraju, samo raspored/mere; naše fotke.",
+    "13.12.2026: Hero početne po WHP početnoj (crno-bela fotka, traka ispod nava, WHP amblem sa gsap ulazom u components/Amblem.tsx; Badge izbačen)."
   ],
   "open_items_waiting_on_client": [
     {
