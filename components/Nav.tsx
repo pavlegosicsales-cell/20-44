@@ -145,7 +145,7 @@ export default function Nav() {
       <div
         id="menu-panel"
         inert={!open}
-        className={`menu-panel tex-noise fixed right-0 top-0 z-[70] flex h-dvh w-[calc(100%-75px)] flex-col bg-accent px-5 pb-6 pt-36 text-ink md:pt-[200px] transition-transform duration-500 ease-[cubic-bezier(0.72,0,0.19,1)] sm:w-[500px] md:px-8 ${
+        className={`menu-panel tex-noise fixed right-0 top-0 z-[70] flex h-dvh w-[calc(100%-75px)] flex-col bg-accent px-[30px] pb-6 pt-36 text-ink md:px-10 md:pt-[200px] transition-transform duration-500 ease-[cubic-bezier(0.72,0,0.19,1)] sm:w-[500px] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -156,7 +156,7 @@ export default function Nav() {
             20<br />44
           </div>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute left-[25px] right-[40px] top-[70px] md:top-[90px]">
+        <div aria-hidden="true" className="pointer-events-none absolute left-[18px] right-[30px] top-[70px] md:left-[25px] md:right-[40px] md:top-[90px]">
           <span className="menu-hatch absolute inset-x-0 top-0 h-px [background-image:repeating-linear-gradient(to_right,var(--color-ink)_0_6px,transparent_6px_9px)]" />
           <span className="absolute -right-[9px] -top-[9px] h-[19px] w-[19px] rounded-full border-[1.5px] border-ink" />
           <span className="absolute -right-[13px] top-0 h-px w-[27px] bg-ink" />

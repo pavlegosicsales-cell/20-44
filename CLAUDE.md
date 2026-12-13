@@ -116,6 +116,9 @@ od činjenica koje već postoje; starosna granica, ulaz i slično čekaju klub.
 - /galerija hero = WHP calendar hero (`PageHero slika=...`: siva fotka 0.3 koja se gasi, sans nadnaslov, „Galerija"),
   zaobljeno žuto dugme „Instagram →", filteri = WHP event-jump-nav (traka sa kosom šrafurom, zaobljeni tamni dugmići,
   „na vrh" krug; zalepljena posvetli). Zaobljeni dugmići su ovde svesni izuzetak od sharp pravila (Pavle: „ovako").
+- Telefon po WHP ≤600 pravilima (Pavle 13.12.: „kao na inspou"): Lokali ostaju side-feature (slika 42.85 %, 2.15:1,
+  tekst od 28.57 %+20, i dalje bez razmaka), koordinate u heroju vidljive na left 10, linija+nišan menija na
+  top 70 / levo 18 / desno 30, meni padding 30, stack paneli do ivice ekrana (87.5 %), RuledBreak padding 10.
 
 ## Brend i dizajn
 

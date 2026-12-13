@@ -78,14 +78,14 @@ export default function Hero() {
 
       {/* WHP .scrambled koordinate: uspravno (−90°) dole levo, 1.2em, isprekidana linija ide dalje nadole.
           Na telefonu ih WHP krije; kod nas ostaju samo od md. */}
-      <div className="absolute bottom-24 left-[30px] z-10 hidden h-10 origin-top-left -rotate-90 md:block">
+      <div className="absolute bottom-24 left-2.5 z-10 h-10 origin-top-left -rotate-90 motion-reduce:hidden md:left-[30px]">
         <span
           aria-hidden="true"
           className="absolute bottom-[calc(50%-1px)] right-[calc(100%+10px)] h-px w-[60vh] opacity-50 [background-image:repeating-linear-gradient(to_right,currentColor_0_6px,transparent_6px_12px)] text-bone"
         />
         <Scramble
           text={site.adresa.koordinate}
-          className="block whitespace-nowrap text-[1.2rem] leading-10 text-bone"
+          className="block whitespace-nowrap text-base leading-10 text-bone md:text-[1.2rem]"
         />
       </div>
 

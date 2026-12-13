@@ -21,8 +21,8 @@ function Strelica() {
 
 export default function StackLinkovi({ stavke }: { stavke: Stavka[] }) {
   return (
-    <section aria-label="Još o kući" className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-0">
-      <div className="my-5 flex flex-col md:mx-[12.5%]">
+    <section aria-label="Još o kući" className="relative z-10 mx-auto max-w-[1600px]">
+      <div className="my-5 flex flex-col lg:mx-[12.5%]">
         {stavke.map((s, i) => {
           const desno = i % 2 === 1;
           return (
