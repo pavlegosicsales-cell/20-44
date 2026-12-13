@@ -18,6 +18,18 @@ const nazivLokala = Object.fromEntries(filteri.map((f) => [f.kljuc, f.naziv]));
 const broj = (n: number) => String(n).padStart(2, "0");
 
 export default function GalerijaMreza() {
+  // da li je traka filtera zalepljena ispod nava (straža iznad nje izašla iz ekrana)
+  const straza = useRef<HTMLDivElement>(null);
+  const [zalepljen, setZalepljen] = useState(false);
+  useEffect(() => {
+    const el = straza.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setZalepljen(!e.isIntersecting && e.boundingClientRect.top < 120), {
+      rootMargin: "-91px 0px 0px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [filter, setFilter] = useState(SVE);
   const [otvorena, setOtvorena] = useState<number | null>(null);
   const okidac = useRef<HTMLElement | null>(null);
@@ -73,31 +85,51 @@ export default function GalerijaMreza() {
 
   return (
     <>
-      {/* Filteri */}
-      <div className="sticky top-[73px] z-30 border-y border-line bg-ink/90 backdrop-blur-md">
-        <div
-          role="toolbar"
-          aria-label="Filter po lokalima"
-          className="no-scrollbar mx-auto flex max-w-[1600px] gap-2 overflow-x-auto px-5 py-3 md:flex-wrap md:px-[30px]"
-        >
-          {[{ kljuc: SVE, naziv: "Sve" }, ...filteri].map((f) => {
-            const on = filter === f.kljuc;
-            const n = f.kljuc === SVE ? fotke.length : fotke.filter((x) => x.lokal === f.kljuc).length;
-            return (
-              <button
-                key={f.kljuc}
-                type="button"
-                aria-pressed={on}
-                onClick={() => izaberi(f.kljuc)}
-                className={`inline-flex shrink-0 items-center gap-2 border-2 px-4 py-2.5 text-sm font-bold uppercase leading-none transition-colors duration-300 ${
-                  on ? "tex-noise border-accent bg-accent text-ink" : "border-bone/40 text-bone hover:border-bone"
-                }`}
-              >
-                {f.naziv}
-                <span className={`font-mono text-[10px] ${on ? "text-ink/70" : "text-smoke"}`}>{broj(n)}</span>
-              </button>
-            );
-          })}
+      {/* Filteri = WHP .event-jump-nav (calendar, 13.12.2026): lepi se ispod nava, traka sa kosim šrafurama
+          i zrnom, zaobljeni tamni dugmići (0.9em, visina 40), okruglo dugme „na vrh" na početku.
+          Kad se zalepi, traka posvetli (rgba 216,229,229 → 0.4), kao na WHP-u. */}
+      <div ref={straza} aria-hidden="true" className="h-px" />
+      <div className="sticky top-[70px] z-30 md:top-[90px]">
+        <div className={`relative transition-colors duration-[900ms] ${zalepljen ? "bg-[rgba(216,229,229,0.28)]" : "bg-transparent"}`}>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 z-[1] transition-opacity duration-[900ms] [background-image:repeating-linear-gradient(115deg,rgba(216,229,229,0.16)_0_2px,transparent_2px_9px)] ${
+              zalepljen ? "opacity-60" : "opacity-100"
+            }`}
+          />
+          <div
+            role="toolbar"
+            aria-label="Filter po lokalima"
+            className="no-scrollbar relative z-[2] mx-auto flex max-w-[1600px] items-center overflow-x-auto py-2.5 pl-[calc(12.5%-17px)] md:py-5 md:pl-[30px] lg:flex-wrap lg:gap-y-2.5 lg:overflow-visible lg:pr-[30px]"
+          >
+            <a
+              href="#top"
+              aria-label="Nazad na vrh"
+              className="mr-2.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[rgba(10,11,11,0.8)] text-bone transition-colors duration-300 hover:bg-[rgba(10,11,11,0.95)] hover:text-accent md:mr-5 md:h-10 md:w-10"
+            >
+              <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+                <path d="M10 17V4M5 9l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </a>
+            {[{ kljuc: SVE, naziv: "Sve" }, ...filteri].map((f) => {
+              const on = filter === f.kljuc;
+              const n = f.kljuc === SVE ? fotke.length : fotke.filter((x) => x.lokal === f.kljuc).length;
+              return (
+                <button
+                  key={f.kljuc}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => izaberi(f.kljuc)}
+                  className={`mr-[5px] inline-flex shrink-0 items-center gap-2 rounded-[40px] px-[15px] text-[0.8rem] font-extrabold uppercase leading-9 transition-colors duration-300 md:mr-2.5 md:px-5 md:text-[0.9rem] md:leading-10 ${
+                    on ? "bg-accent text-ink" : "bg-[rgba(10,11,11,0.8)] text-[#D8E5E5] hover:bg-[rgba(10,11,11,0.95)] hover:text-accent"
+                  }`}
+                >
+                  {f.naziv}
+                  <span className={`font-mono text-[10px] font-normal ${on ? "text-ink/70" : "text-smoke"}`}>{broj(n)}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

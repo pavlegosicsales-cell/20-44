@@ -6,6 +6,8 @@ import About from "@/components/About";
 import Lokali from "@/components/Lokali";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
+import StackLinkovi from "@/components/StackLinkovi";
+import { RuledBreak } from "@/components/whp";
 import Footer from "@/components/Footer";
 import ProstorCursor from "@/components/ProstorCursor";
 
@@ -26,7 +28,28 @@ export default function Home() {
         </div>
         <Marquee />
         <Lokali />
+        <RuledBreak />
         <Gallery />
+        <RuledBreak levo />
+        {/* WHP calendar „Lockers / Ticket purchasing info" paneli (Pavle 13.12.2026) */}
+        <StackLinkovi
+          stavke={[
+            {
+              href: "/galerija",
+              naslov: "Galerija",
+              podnaslov: "Sve fotografije, po lokalima",
+              slika: "/images/galerija/klub-svetla.jpg",
+              alt: "Pun podijum, crveni zraci preko publike",
+            },
+            {
+              href: "/kontakt",
+              naslov: "Rezervacije i upiti",
+              podnaslov: "Stolovi, proslave, booking i press",
+              slika: "/images/galerija/basta-koncert-3.jpg",
+              alt: "Koncert u bašti odozgo",
+            },
+          ]}
+        />
         <Contact />
       </main>
       <Footer />

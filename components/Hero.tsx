@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Badge from "@/components/Badge";
 import Scramble from "@/components/Scramble";
-import CtaButton from "@/components/CtaButton";
+import SkrolLink from "@/components/SkrolLink";
 import DecryptedText from "@/components/ui/decrypted-text";
-import { ArrowDown } from "@/components/icons";
 import { site } from "@/data/site";
 
 /* Registraciona (crop) oznaka — tehnički detalj u uglovima. */
@@ -44,10 +43,7 @@ export default function Hero() {
 
       {/* Tehničke oznake — gornji red */}
       <div className="relative z-10 flex items-start justify-between px-5 pt-24 md:px-8 md:pt-28">
-        <Scramble
-          text={site.adresa.koordinate}
-          className="max-w-[9rem] font-mono text-[10px] uppercase leading-relaxed tracking-widest text-ash md:text-xs"
-        />
+        <span aria-hidden="true" />
         <p className="text-right font-mono text-[10px] uppercase leading-relaxed tracking-widest text-ash md:text-xs">
           <DecryptedText text="Elektronska" animateOn="view" speed={45} maxIterations={12} />
           <br />
@@ -68,19 +64,29 @@ export default function Hero() {
             revealDirection="center"
           />
         </p>
+        {/* WHP hero „SIGN UP NOW": obični .bordered-link, 2px svetao obrub, 16px bold sans, padding 15/20,
+            hover = puna svetla pozadina i taman tekst. */}
         <div className="mt-8">
-          <CtaButton
-            target="kuca"
-            variant="primary"
-            style="style2"
-            size="large"
-            icon={<ArrowDown className="h-4 w-4" />}
-            iconHover={{ x: 0, y: 3 }}
-            ariaLabel="Istraži prostor 20/44"
+          <SkrolLink
+            cilj="kuca"
+            className="inline-block border-2 border-bone px-[15px] py-3 text-[0.8rem] font-extrabold uppercase leading-none text-bone transition-colors duration-300 hover:bg-bone hover:text-ink md:px-5 md:py-[15px] md:text-base"
           >
             Uđi u prostor
-          </CtaButton>
+          </SkrolLink>
         </div>
+      </div>
+
+      {/* WHP .scrambled koordinate: uspravno (−90°) dole levo, 1.2em, isprekidana linija ide dalje nadole.
+          Na telefonu ih WHP krije; kod nas ostaju samo od md. */}
+      <div className="absolute bottom-24 left-[30px] z-10 hidden h-10 origin-top-left -rotate-90 md:block">
+        <span
+          aria-hidden="true"
+          className="absolute bottom-[calc(50%-1px)] right-[calc(100%+10px)] h-px w-[60vh] opacity-50 [background-image:repeating-linear-gradient(to_right,currentColor_0_6px,transparent_6px_12px)] text-bone"
+        />
+        <Scramble
+          text={site.adresa.koordinate}
+          className="block whitespace-nowrap text-[1.2rem] leading-10 text-bone"
+        />
       </div>
 
       {/* Donji red — scroll cue + deo grada */}

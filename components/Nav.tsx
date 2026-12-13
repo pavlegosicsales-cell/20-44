@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import { stranaLinkovi } from "@/data/lokali";
-import { ArrowUpRight, InstagramIcon, FacebookIcon } from "@/components/icons";
+import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
 /*
   Nav po WHP-u: logo levo, obrubljeno dugme + "Meni" sa ikonicom od tačkica desno.
@@ -22,7 +22,7 @@ function MenuDots({ open }: { open: boolean }) {
   ];
   const t = "transition-transform duration-200 ease-[cubic-bezier(0.72,0,0.19,1)] [transform-box:fill-box] [transform-origin:center]";
   return (
-    <svg viewBox="0 0 60 60" className="h-11 w-11" aria-hidden="true">
+    <svg viewBox="0 0 60 60" className="block h-full w-full" aria-hidden="true">
       {ring.map(([x, y], i) => (
         <rect
           key={i}
@@ -82,52 +82,54 @@ export default function Nav() {
 
   return (
     <div className={open ? "menu-open" : ""}>
-      <header className="fixed inset-x-0 top-0 z-50">
-        <nav
-          className={`flex items-center justify-between px-5 transition-all duration-300 md:px-8 ${
-            scrolled && !open ? "bg-ink/85 py-3 backdrop-blur-md" : "py-4"
+      {/* WHP header (izmereno 13.12.2026): bar 90px (telefon 70), logo 65px od leve ivice 20 (telefon 45/10),
+          „head-link" = bordered-link 2px u akcent boji, 16px bold sans, padding 15/20 (telefon 12.8px, 12/15),
+          „Meni" bold sans 16px + tačkice 60×60 uz desnu ivicu. Na skrol (>30px) bar dobija tamnu pozadinu 0.95. */}
+      {/* dok je meni otvoren header ide iznad panela (z-70), da se vidi „Zatvori ×" */}
+      <header className={`fixed inset-x-0 top-0 ${open ? "z-[80]" : "z-50"}`}>
+        <div
+          aria-hidden="true"
+          className={`tex-noise pointer-events-none absolute inset-0 bg-ink transition-opacity duration-700 ${
+            scrolled && !open ? "opacity-95" : "opacity-0"
           }`}
-        >
-          {/* Znak — zvanični logo (gornji levi ugao) */}
-          <a href="/#top" className="inline-flex items-center select-none" aria-label="20/44 — početak">
-            <Image
-              src="/images/logo.png"
-              alt="20/44"
-              width={160}
-              height={160}
-              priority
-              className={`w-auto transition-all duration-300 ${scrolled ? "h-12" : "h-16"}`}
-            />
+        />
+        <nav className="relative flex h-[70px] items-center justify-end pr-[105px] md:h-[90px] md:pr-[140px]">
+          <a
+            href="/#top"
+            className="absolute left-2.5 top-0 flex h-[70px] w-[45px] select-none items-center md:left-5 md:h-[90px] md:w-[65px]"
+            aria-label="20/44 — početna"
+          >
+            <Image src="/images/logo.png" alt="20/44" width={160} height={160} priority className="h-auto w-full" />
           </a>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="/#lokali"
-              className={`hidden items-center gap-2 border-2 border-accent px-4 py-2 font-mono text-xs uppercase tracking-widest text-accent transition-opacity duration-300 hover:bg-accent hover:text-ink sm:inline-flex ${
-                open ? "pointer-events-none opacity-0" : ""
-              }`}
-            >
-              Prostor
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            {/* Dugme ostaje iznad panela; na žutom postaje tamno */}
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              className={`relative z-[80] -mr-2 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-widest transition-colors duration-300 ${
-                open ? "text-ink" : "text-bone hover:text-accent"
-              }`}
-              aria-expanded={open}
-              aria-controls="menu-panel"
-              aria-label={open ? "Zatvori meni" : "Otvori meni"}
-            >
-              {open ? "Zatvori" : "Meni"}
+          <a
+            href="/#lokali"
+            className={`relative z-[1] inline-block border-2 border-accent px-[15px] py-3 text-[0.8rem] font-extrabold uppercase leading-none text-accent transition-[background-color,color,opacity] duration-300 hover:bg-accent hover:text-ink md:px-5 md:py-[15px] md:text-base ${
+              open ? "pointer-events-none opacity-0" : ""
+            }`}
+          >
+            Prostor
+          </a>
+
+          {/* Dugme ostaje iznad panela; na žutom postaje tamno */}
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className={`absolute right-0 top-[5px] z-[80] flex h-[60px] items-center pl-2.5 pr-[52px] text-[0.72rem] font-extrabold uppercase leading-none transition-colors duration-300 md:right-2.5 md:top-[15px] md:pr-[55px] md:text-base ${
+              open ? "text-ink" : "text-bone hover:text-accent"
+            }`}
+            aria-expanded={open}
+            aria-controls="menu-panel"
+            aria-label={open ? "Zatvori meni" : "Otvori meni"}
+          >
+            {open ? "Zatvori" : "Meni"}
+            <span className="absolute right-0 top-0 h-[60px] w-[60px]">
               <MenuDots open={open} />
-            </button>
-          </div>
+            </span>
+          </button>
         </nav>
-        {/* tanka linija ispod nava */}
-        <div className="h-px w-full bg-line" />
+        {/* tanka linija ispod nava (WHP) */}
+        <div className={`relative h-px w-full bg-line transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
       </header>
 
       {/* Zatamnjenje ispod panela — klik zatvara */}
@@ -143,10 +145,24 @@ export default function Nav() {
       <div
         id="menu-panel"
         inert={!open}
-        className={`menu-panel tex-noise fixed right-0 top-0 z-[70] flex h-dvh w-[calc(100%-75px)] flex-col bg-accent px-5 pb-6 pt-24 text-ink transition-transform duration-500 ease-[cubic-bezier(0.72,0,0.19,1)] sm:w-[500px] md:px-8 ${
+        className={`menu-panel tex-noise fixed right-0 top-0 z-[70] flex h-dvh w-[calc(100%-75px)] flex-col bg-accent px-5 pb-6 pt-36 text-ink md:pt-[200px] transition-transform duration-500 ease-[cubic-bezier(0.72,0,0.19,1)] sm:w-[500px] md:px-8 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
+        {/* WHP gornji detalji menija (Pavle 13.12.2026): isprekidana linija u visini dna nava, nišan ispod
+            „Zatvori ×" i vertikala koja iz njega silazi; iza svega ogromna bleda slova kao na WHP panelu. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -right-6 top-24 select-none font-black uppercase leading-[0.8] tracking-tighter text-ink/[0.06]" style={{ fontSize: "18rem" }}>
+            20<br />44
+          </div>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute left-[25px] right-[40px] top-[70px] md:top-[90px]">
+          <span className="menu-hatch absolute inset-x-0 top-0 h-px [background-image:repeating-linear-gradient(to_right,var(--color-ink)_0_6px,transparent_6px_9px)]" />
+          <span className="absolute -right-[9px] -top-[9px] h-[19px] w-[19px] rounded-full border-[1.5px] border-ink" />
+          <span className="absolute -right-[13px] top-0 h-px w-[27px] bg-ink" />
+          <span className="absolute -top-[13px] right-0 h-[73px] w-px bg-ink" />
+        </div>
+
         <nav aria-label="Glavni meni" className="relative">
           <ul className="space-y-2.5">
             {menuStavke.map((item, i) => (

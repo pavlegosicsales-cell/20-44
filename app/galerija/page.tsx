@@ -38,11 +38,25 @@ export default function GalerijaPage() {
           ))}
         </BgLetters>
 
-        <PageHero prefix="Galerija" naslov="Fotografija umesto reklame" dekor={`${fotke.length} ${kadrova(fotke.length)}`}>
-          <p className="max-w-xl pb-8 text-[0.95rem] font-medium leading-[1.55] text-bone/85">
-            Jedna zgrada, više scena. Izaberi prostor i pogledaj kako izgleda kad svira.
-          </p>
-        </PageHero>
+        {/* WHP calendar hero: nadnaslov + veliki naslov preko sive fotke */}
+        <PageHero
+          prefix="Fotografija umesto reklame"
+          naslov="Galerija"
+          dekor={`${fotke.length} ${kadrova(fotke.length)}`}
+          slika="/images/galerija/klub-svetla.jpg"
+        />
+        {/* WHP .all-event-link: zaobljeno dugme u akcent boji sa strelicom, odmah ispod heroja */}
+        <div className="relative z-20 mx-auto h-0 max-w-[1600px] overflow-visible">
+          <a
+            href={instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute -top-[46px] left-[calc(12.5%-15px)] inline-flex items-center gap-2 rounded-[40px] border-2 border-accent px-[11px] text-[0.8rem] font-extrabold uppercase leading-8 text-accent transition-colors duration-300 hover:bg-accent hover:text-ink md:-top-[56px] md:left-[30px] md:px-4 md:text-[0.9rem] md:leading-9"
+          >
+            Instagram
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
 
         <div className="relative z-10">
           <GalerijaMreza />

@@ -1,105 +1,119 @@
 import Image from "next/image";
 import { lokali } from "@/data/lokali";
-import { ArrowUpRight } from "@/components/icons";
-import { Crosshair } from "@/components/whp";
+import { Crosshair, ViewAll } from "@/components/whp";
+import BgLetters from "@/components/BgLetters";
 
 /*
-  Lokali po WHP "News + updates" bloku (početna):
-  levo naslov „Lokali“ (31.25 %, desno poravnat; WHP-ov drugi red „+ updates“ ovde nema smisla), desno lista (68.75 %) sa isprekidanom
-  vertikalom i nišanima na granicama. Članci naizmenično:
-  - side-feature (2.75:1): kvadratna slika 36.36 % levo koja se gasi udesno, tekst od 27.27 %
-  - full-background: slika preko celog članka, gasi se udesno, tekst preko nje
-  Svaki članak zadržava id="lokal-<slug>" (kuća i GORE kartice skroluju na njega).
+  Lokali = WHP „News + updates" (početna), po njihovom CSS-u (izvučeno 13.12.2026):
+  - .news-title 31.25 % desno poravnat; .hero-text-title: prvi red sans (span), drugi red teži, 3.8em
+  - .news-listing 68.75 % sa isprekidanom vertikalom (opacity 0.3) i nišanom na vrhu svakog članka
+  - .article.side-feature: aspect 2.75:1, kvadratna slika 36.36 % levo sa maskom (gasi se udesno,
+    0.75 na 50 %), tekst od 27.27 % + 30px, vertikalno centriran
+  - .article.text-only: 75 % širine, samo tekst + dugme (kod nas lokali bez fotke)
+  - .date-time 0.9em u akcent boji, h3 1.8em, .bordered-link „Read more" bez strelice
+  Razlika od WHP-a (Pavle 10.12.2026): bez razmaka između članaka i slika uvek od linije do linije,
+  pa slika ima visinu članka (kad tekst ne stane u 2.75:1, članak raste i slika sa njim).
+  Telefon (Pavle 09.12.2026): slika preko cele širine iznad teksta, gasi se nadole.
 */
 
 export default function Lokali() {
   return (
     <section id="lokali" className="relative overflow-x-clip bg-ink py-20 md:py-28">
-      <div className="mx-auto flex max-w-[1600px] flex-col max-lg:ml-[12.5%] lg:flex-row">
-        <div className="px-5 pb-8 md:px-[30px] lg:w-[31.25%] lg:pb-0 lg:text-right">
+      {/* WHP bg-flood iza bloka */}
+      <BgLetters>
+        {[0, 1].map((i) => (
+          <span key={i} className="text-[30vw] font-black uppercase leading-[0.8] tracking-tighter">
+            20/44
+          </span>
+        ))}
+      </BgLetters>
+
+      <div className="relative z-10 mx-auto flex max-w-[1600px] flex-col max-lg:ml-[12.5%] lg:flex-row">
+        <div className="relative px-5 pb-8 md:px-[30px] lg:w-[31.25%] lg:pb-0 lg:text-right">
           <h2
-            className="font-black uppercase leading-[0.95] tracking-tighter text-accent lg:sticky lg:top-28"
-            style={{ fontSize: "clamp(2.1rem, 4.2vw, 3.8rem)" }}
+            className="font-black uppercase leading-none tracking-tight text-accent lg:sticky lg:top-28"
+            style={{ fontSize: "clamp(2.4rem, 4.2vw, 3.8rem)" }}
           >
-            Lokali
+            <span className="block font-extrabold">Lokali +</span>
+            <span className="block">scene</span>
           </h2>
         </div>
 
         <div className="relative lg:w-[68.75%]">
           <span aria-hidden="true" className="dash-v absolute -left-px top-0 h-full w-px" />
+          {/* WHP bledi kurzivni natpis preko liste („2006–2026") */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[8%] top-[38%] hidden whitespace-nowrap text-[clamp(3rem,5vw,4.5rem)] font-light italic leading-none tracking-tight text-bone/[0.08] lg:block"
+          >
+            2009–2026
+          </span>
 
-          {lokali.map((l, i) => {
-            // Bez fotke (Potpalublje, Bašta dok fotke ne stignu): samo tekst + bledi broj
-            const side = i % 2 === 0 && !!l.slika;
+          {lokali.map((l) => {
+            const kicker = `${l.broj} · ${l.sprat} · ${l.pozicija}`;
+            const sadrzaj = (
+              <>
+                <div className="max-w-[900px]">
+                  <p className="pb-[5px] text-[0.9rem] font-bold uppercase text-accent">{kicker}</p>
+                  <h3
+                    className="pb-5 font-extrabold uppercase leading-[1.1] tracking-tight max-sm:pb-2.5"
+                    style={{ fontSize: "clamp(1.4rem, 1.9vw, 1.8rem)" }}
+                  >
+                    {l.naziv}
+                  </h3>
+                  <p className="font-bold uppercase">{l.kratko}</p>
+                  <p className="mt-3 max-w-xl font-medium leading-[1.5] text-bone/90">{l.opis}</p>
+                </div>
+                {l.strana && (
+                  <a
+                    href={l.strana}
+                    className="mt-6 inline-block border-2 border-bone px-[15px] py-3 text-[0.8rem] font-extrabold uppercase leading-none text-bone transition-colors duration-300 hover:bg-bone hover:text-ink md:px-5 md:py-[15px] md:text-base"
+                  >
+                    Uđi u {l.naziv}
+                  </a>
+                )}
+              </>
+            );
+
             return (
               <article
                 key={l.slug}
                 id={`lokal-${l.slug}`}
                 data-reveal="whp"
-                className={`relative isolate scroll-mt-24 ${side ? "min-h-[min(36vw,360px)] max-sm:min-h-0" : ""}`}
+                className={`relative isolate flex scroll-mt-24 flex-col sm:flex-row sm:items-center ${
+                  l.slika ? "sm:aspect-[2.75/1]" : "sm:w-[85.71%] lg:w-3/4"
+                }`}
               >
                 <Crosshair className="absolute -left-2.5 -top-2.5 z-10" />
 
-                {!l.slika ? (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-5 top-1/2 -z-10 -translate-y-1/2 select-none font-black leading-none tracking-tighter text-bone/[0.06] md:right-[30px]"
-                    style={{ fontSize: "clamp(6rem, 14vw, 12rem)" }}
-                  >
-                    {l.broj}
-                  </span>
-                ) : side ? (
-                  // Telefon (Pavle 09.12.2026: slike „loše kalibrisane“, prazno ispod male slike): slika ide
-                  // preko cele širine iznad teksta i gasi se nadole; od 640px WHP side-feature levo.
-                  // Pavle 10.12.2026: svaka slika od linije do linije, bez razmaka i bez preklapanja, pa
-                  // slika ima visinu članka (ne kvadrat), a članci nemaju razmak između sebe.
-                  <div className="relative -z-10 aspect-[16/10] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)] sm:absolute sm:inset-y-0 sm:left-0 sm:aspect-auto sm:h-full sm:w-[35.71%] sm:[mask-image:linear-gradient(to_left,transparent_0%,#000c_50%)] lg:w-[36.36%]">
-                    <div className="whp-zoom absolute inset-0">
-                      <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 360px" className="object-cover" />
+                {l.slika ? (
+                  <>
+                    <div className="relative -z-10 aspect-[16/10] w-full shrink-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)] sm:absolute sm:inset-y-0 sm:left-0 sm:aspect-auto sm:h-full sm:w-[35.71%] sm:[mask-image:linear-gradient(to_left,transparent_0%,#000c_50%)] lg:w-[36.36%]">
+                      <div className="whp-zoom absolute inset-0">
+                        <Image
+                          src={l.slika}
+                          alt={`${l.naziv} — 20/44`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 400px"
+                          className="object-cover"
+                        />
+                      </div>
                     </div>
-                  </div>
+                    <div className="relative px-5 pb-6 max-sm:-mt-14 sm:py-[30px] sm:pl-[calc(28.57%+30px)] sm:pr-[30px] lg:pl-[calc(27.27%+30px)]">
+                      {sadrzaj}
+                    </div>
+                  </>
                 ) : (
-                  // Telefon: gasi se nadole (preko cele širine), od 640px udesno kao WHP full-background.
-                  <div className="absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,#000a_35%,transparent_100%)] sm:[mask-image:linear-gradient(to_left,transparent_0%,#0009_50%)]">
-                    <div className="whp-zoom absolute inset-0">
-                      <Image src={l.slika} alt={`${l.naziv} — 20/44`} fill sizes="(max-width: 1024px) 90vw, 990px" className="object-cover" />
-                    </div>
-                  </div>
+                  <div className="px-5 py-[30px] md:px-[30px]">{sadrzaj}</div>
                 )}
-
-                <div
-                  className={
-                    side
-                      ? "relative max-w-[900px] px-5 pb-6 max-sm:-mt-14 sm:pl-[28.57%] sm:pt-[30px] md:pr-[30px] lg:pl-[27.27%]"
-                      : l.slika
-                        ? "max-w-[900px] px-5 py-[10%] md:px-[30px]"
-                        : "max-w-[900px] px-5 py-[6%] md:px-[30px]"
-                  }
-                >
-                  <p className="text-[0.95rem] font-bold uppercase text-accent">
-                    {l.broj} · {l.sprat} · {l.pozicija}
-                  </p>
-                  <div className="mt-1">
-                    <h3 className="text-tex font-extrabold uppercase leading-[1.02] tracking-tight" style={{ fontSize: "clamp(1.2rem, 2.2vw, 2rem)" }}>
-                    {l.naziv}
-                  </h3>
-                  </div>
-                  <p className="mt-4 font-bold uppercase">{l.kratko}</p>
-                  <p className="mt-3 max-w-xl font-medium leading-[1.5] text-bone/90">{l.opis}</p>
-                  {l.strana && (
-                    <a
-                      href={l.strana}
-                      className="mt-6 inline-flex items-center gap-2 border-2 border-bone px-5 py-[14px] text-base font-bold uppercase leading-none transition-colors duration-300 hover:bg-bone hover:text-ink"
-                    >
-                      Uđi u {l.naziv}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </div>
               </article>
             );
           })}
         </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1600px]">
+        <ViewAll href="/#kuca">Cela kuća na mapi</ViewAll>
       </div>
     </section>
   );

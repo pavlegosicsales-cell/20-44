@@ -102,6 +102,21 @@ WHP News + updates ulaz: `data-reveal="whp"` (40px, 1,2 s) + `.whp-zoom` na omot
 `/kontakt` ima „Najčešća pitanja" po WHP /information (`components/CestaPitanja.tsx`, `data/pitanja.ts`), samo
 od činjenica koje već postoje; starosna granica, ulaz i slično čekaju klub.
 
+**13.12.2026, WHP drugi talas (CSS izvučen sa thewarehouseproject.com, ne pogađan):**
+- Nav kao WHP header: bar 90px (telefon 70), logo 65px od leve 20, „Prostor" = bordered-link 2px žuto bold sans
+  16px, „Meni" bold sans + tačkice 60×60; na skrol tamna pozadina 0.95. Dok je meni otvoren header je z-80 (iznad panela).
+- Meni panel: isprekidana linija u visini dna nava, nišan ispod „Zatvori ×" sa vertikalom, bleda „20/44" slova.
+- Hero: glavno dugme = WHP „SIGN UP NOW" (beli bordered-link, `components/SkrolLink.tsx` glatko na #kuca);
+  koordinate uspravno (−90°) dole levo sa isprekidanom linijom, kao WHP `.scrambled` (samo od md).
+- Lokali = WHP News + updates 1:1 (side-feature 2.75:1, slika 36.36 %, tekst od 27.27 %+30, text-only za lokale bez
+  fotke, naslov „Lokali + / scene", bleda slova i „2009–2026"), ALI bez razmaka i slika od linije do linije (Pavle 10.12.).
+- `RuledBreak` (whp.tsx, WHP visual-break ruled): traka sa crticama od 12.5 % do ivice; na početnoj posle Lokala i Galerije.
+- `components/StackLinkovi.tsx` = WHP calendar „Lockers / Ticket purchasing info" paneli (2:1, naizmenično levo/desno,
+  duga strelica »); na početnoj ka /galerija i /kontakt.
+- /galerija hero = WHP calendar hero (`PageHero slika=...`: siva fotka 0.3 koja se gasi, sans nadnaslov, „Galerija"),
+  zaobljeno žuto dugme „Instagram →", filteri = WHP event-jump-nav (traka sa kosom šrafurom, zaobljeni tamni dugmići,
+  „na vrh" krug; zalepljena posvetli). Zaobljeni dugmići su ovde svesni izuzetak od sharp pravila (Pavle: „ovako").
+
 ## Brend i dizajn
 
 - Akcenat **žuta #FED11C** (namerno gazi crvenu iz brand profila); baza crno/sivo/belo, skoro-crna #0a0b0b.

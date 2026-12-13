@@ -4,22 +4,32 @@
   padding 30/30/70 (telefon 20/20/60); ispod naslova title-detail linija na 37.5 % širine (telefon 50 %).
   Bledi kurzivni dekor pluta preko linije, kao na stranama lokala. Koriste ga /galerija, /kontakt, /o-nama.
 */
+/*
+  `slika` = WHP .hero.half-height.calendar (Pavle 13.12.2026, /galerija): fotka iza naslova na 0.3, sivo,
+  viša od heroja za 250px i gasi se nadole (maska do 50 %); nadnaslov je tada sans (.prefix), ne mono.
+*/
 export default function PageHero({
   prefix,
   naslov,
   dekor,
+  slika,
   children,
 }: {
   prefix: string;
   naslov: React.ReactNode;
   dekor?: string;
+  slika?: string;
   children?: React.ReactNode;
 }) {
-  return (
+  const hero = (
     <header className="relative z-10 mx-auto flex min-h-[30vh] max-w-[1600px] flex-col justify-end pb-2.5 pt-28 md:pb-5 md:pt-36">
       <div className="relative">
         <h1 className="relative px-5 pb-[60px] pt-5 md:px-[30px] md:pb-[70px] md:pt-[30px]">
-          <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-accent">[ {prefix} ]</span>
+          {slika ? (
+            <span className="block text-[clamp(1.1rem,1.75vw,1.75rem)] font-extrabold uppercase leading-[1.5] text-bone/90">{prefix}</span>
+          ) : (
+            <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-accent">[ {prefix} ]</span>
+          )}
           <span
             className="text-tex block font-black uppercase leading-[0.92] tracking-tighter"
             style={{ fontSize: "clamp(2.6rem, 7vw, 6.5rem)" }}
@@ -35,7 +45,7 @@ export default function PageHero({
         {dekor && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-[30px] left-[30%] translate-y-[38%] whitespace-nowrap text-[clamp(1.8rem,3.6vw,3.4rem)] font-light italic leading-none tracking-tight text-bone/[0.13] max-sm:left-[22%]"
+            className={`pointer-events-none absolute bottom-[30px] left-[30%] translate-y-[38%] whitespace-nowrap text-[clamp(1.8rem,3.6vw,3.4rem)] font-light italic leading-none tracking-tight text-bone/[0.13] max-sm:left-[22%] ${slika ? "max-sm:hidden" : ""}`}
           >
             {dekor}
           </span>
@@ -43,5 +53,19 @@ export default function PageHero({
       </div>
       {children && <div className="px-5 md:px-[30px] md:pl-[12.5%]">{children}</div>}
     </header>
+  );
+
+  if (!slika) return hero;
+  return (
+    <div className="relative">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[calc(100%+250px)] overflow-hidden [mask-image:linear-gradient(to_top,transparent_0%,#000_50%)]"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={slika} alt="" className="h-full w-full object-cover opacity-30 grayscale" />
+      </div>
+      {hero}
+    </div>
   );
 }

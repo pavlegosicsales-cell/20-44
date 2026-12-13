@@ -658,3 +658,16 @@
     transition: none;
   }
 }
+
+/* WHP .visual-break .ruled (rule-bar-repeat-horizontal, 20px): vodoravna traka sa crticama,
+   kratke na 10px i duže na 50px, vertikalno centrirane; počinje od 12,5 % i ide do ivice ekrana. */
+.ruled-break {
+  height: 20px;
+  background-image:
+    repeating-linear-gradient(to right, var(--color-bone) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(to right, var(--color-bone) 0 1px, transparent 1px 50px);
+  background-size: 100% 8px, 100% 20px;
+  background-position: left center, left center;
+  background-repeat: no-repeat;
+  opacity: 0.45;
+}

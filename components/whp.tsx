@@ -58,3 +58,13 @@ export function Crosshair({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/* WHP .visual-break .ruled.o-right (calendar strana, Pavle 13.12.2026 „obavezno"): traka sa crticama od 12,5 %
+   do desne ivice ekrana; `levo` = WHP o-left (od leve ivice do 87,5 %). */
+export function RuledBreak({ levo = false, className = "" }: { levo?: boolean; className?: string }) {
+  return (
+    <div aria-hidden="true" className={`relative overflow-hidden py-5 max-sm:py-2.5 ${className}`}>
+      <div className={`ruled-break ${levo ? "mr-[12.5%]" : "ml-[12.5%]"}`} />
+    </div>
+  );
+}
