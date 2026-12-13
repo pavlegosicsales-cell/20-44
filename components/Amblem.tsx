@@ -13,6 +13,9 @@ import gsap from "gsap";
   - rimski datumi u unutrašnjem prstenu gore desno (≈5°–70°, osnova r≈208)
   - Step-01: nišan u centru (krug r16 + četiri crtice 6×17) koji se pojavi pa razleti
   Ulaz = njihov gsap timeline (main.js) prepisan 1:1, skraćen na 3.5 s kao kod njih (l.duration(3.5)).
+  PAŽNJA: WHP piše ease velikim slovom ("expo.In", "power4.In", "power3.Out", "power4.Out"). GSAP ta imena
+  ne prepoznaje (gsap.parseEase vraća undefined) pa kod njih zapravo radi podrazumevani power1.out — zato je
+  ovde power1.out. Sa pravim expo.in amblem ostaje nevidljiv skoro do kraja (Pavle: „mnogo se sporo pojavljuje“).
   Naš sadržaj: logo 20/44 u centru, naš tekst i godine (2009 osnivanje → 2026).
 */
 
@@ -65,19 +68,19 @@ export default function Amblem({
         .to(q("[data-rt=t]"), { ...o, duration: 0.5, y: -300, opacity: 0, ease: "power3.inOut" }, 1)
         .to(q("[data-rt=l]"), { ...o, duration: 0.5, x: -300, opacity: 0, ease: "power3.inOut" }, 1)
         .to(q("[data-rt=r]"), { ...o, duration: 0.5, x: 300, opacity: 0, ease: "power3.inOut" }, 1)
-        .from(q("[data-g=tekst]"), { ...o, duration: 2.5, rotate: 45, scale: 0.99, opacity: 0, ease: "power3.out" }, 1.5)
-        .from(q("[data-g=datumi]"), { ...o, duration: 1.75, rotate: -5, opacity: 0, ease: "power4.out" }, 2.5)
-        .from(q("[data-g=logo]"), { duration: 1.5, x: 5, opacity: 0, ease: "power4.in" }, 2.5)
-        .to(q("svg"), { ...o, duration: 4.5, scale: 0.95, opacity: 1, ease: "expo.in" }, 0)
-        .from(q("[data-g=ubar]"), { ...o, duration: 1.75, rotate: 90, opacity: 0, ease: "power4.in" }, 1.25)
-        .from(q("[data-g=sbar]"), { ...o, duration: 1.5, rotate: -180, opacity: 0, ease: "expo.in" }, 1.5)
-        .from(q("[data-g=uprsten]"), { ...o, duration: 1.5, rotate: -90, opacity: 0, ease: "power4.in" }, 1.5)
-        .from(q("[data-g=sprsten]"), { ...o, duration: 1.75, scale: 1.05, opacity: 0, ease: "power4.in" }, 1.25)
+        .from(q("[data-g=tekst]"), { ...o, duration: 2.5, rotate: 45, scale: 0.99, opacity: 0, ease: "power1.out" }, 1.5)
+        .from(q("[data-g=datumi]"), { ...o, duration: 1.75, rotate: -5, opacity: 0, ease: "power1.out" }, 2.5)
+        .from(q("[data-g=logo]"), { duration: 1.5, x: 5, opacity: 0, ease: "power1.out" }, 2.5)
+        .to(q("svg"), { ...o, duration: 4.5, scale: 0.95, opacity: 1, ease: "power1.out" }, 0)
+        .from(q("[data-g=ubar]"), { ...o, duration: 1.75, rotate: 90, opacity: 0, ease: "power1.out" }, 1.25)
+        .from(q("[data-g=sbar]"), { ...o, duration: 1.5, rotate: -180, opacity: 0, ease: "power1.out" }, 1.5)
+        .from(q("[data-g=uprsten]"), { ...o, duration: 1.5, rotate: -90, opacity: 0, ease: "power1.out" }, 1.5)
+        .from(q("[data-g=sprsten]"), { ...o, duration: 1.75, scale: 1.05, opacity: 0, ease: "power1.out" }, 1.25)
         .to(q("svg"), { duration: 0.05, opacity: 0 }, 4.55)
         .to(q("svg"), { duration: 0.05, opacity: 1 }, 4.6)
         .to(q("svg"), { duration: 0.05, opacity: 0 }, 4.65)
         .to(q("svg"), { duration: 0.05, opacity: 1, scale: 0.96 }, 4.7)
-        .to(q("[data-dugme]"), { duration: 1, opacity: 1, y: -10, ease: "power4.in" }, 4.5);
+        .to(q("[data-dugme]"), { duration: 1, opacity: 1, y: -10, ease: "power1.out" }, 4.5);
       l.duration(3.5);
     }, el);
     return () => ctx.revert();
